@@ -9,6 +9,22 @@ def mostrar_menu():
     print("3. Salir")
 
 
+def registrar_datos():
+    """Punto de entrada del flujo de registro (se completará en S1-02)."""
+    print(
+        "Registro seleccionado. "
+        "La captura de datos se incorporará en la siguiente tarea."
+    )
+
+
+def consultar_por_zona():
+    """Punto de entrada del flujo de consulta (se completará en Sprint 2)."""
+    print(
+        "Consulta por zona seleccionada. "
+        "Esta funcionalidad se incorporará en el Sprint 2."
+    )
+
+
 def ejecutar_opcion(opcion):
     """Ejecuta la opción seleccionada.
 
@@ -16,15 +32,9 @@ def ejecutar_opcion(opcion):
     para mantener activo el menú.
     """
     if opcion == "1":
-        print(
-            "Registro seleccionado. "
-            "La captura de datos se incorporará en la siguiente tarea."
-        )
+        registrar_datos()
     elif opcion == "2":
-        print(
-            "Consulta por zona seleccionada. "
-            "Esta funcionalidad se incorporará en el Sprint 2."
-        )
+        consultar_por_zona()
     elif opcion == "3":
         print("Saliendo de la aplicación. ¡Hasta pronto!")
         return False
