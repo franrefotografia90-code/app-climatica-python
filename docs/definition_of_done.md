@@ -3,7 +3,7 @@
 **Proyecto:** Proyecto I — App climática Python  
 **Fase:** Sprint 0 — Preparación  
 **Versión:** 1.0  
-**Estado:** Propuesta para revisión y acuerdo del equipo
+**Estado:** Acordada y aprobada por los cinco integrantes del equipo
 
 ## Objetivo
 
@@ -30,9 +30,9 @@ Una tarea pasa a **Hecho (Done)** solo cuando cumple todos estos criterios:
 
 ## Acuerdo del equipo
 
-Este documento recoge los siete criterios establecidos en el enunciado del proyecto. Para completar el Sprint 0, el equipo debe revisarlos, acordarlos y mantenerlos visibles.
+Este documento recoge los siete criterios establecidos en el enunciado del proyecto. El equipo ha revisado y aprobado estos criterios. Se aplicarán durante el desarrollo para decidir cuándo una tarea puede pasar a **Hecho** en el tablero.
 
-**Pendiente:** confirmación de los cinco integrantes del equipo.
+**Aprobación:** confirmada por los cinco integrantes del equipo.
 
 ---
 
