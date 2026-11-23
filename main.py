@@ -1,13 +1,47 @@
-"""Punto de entrada de la aplicación climática.
+"""Punto de entrada y menú principal de la aplicación climática."""
 
-Pendiente: implementar el menú y coordinar los módulos del proyecto.
-"""
+
+def mostrar_menu():
+    """Muestra las opciones principales disponibles en la aplicación."""
+    print("\n=== APP CLIMÁTICA ===")
+    print("1. Registrar datos climáticos")
+    print("2. Consultar registros por zona")
+    print("3. Salir")
+
+
+def ejecutar_opcion(opcion):
+    """Ejecuta la opción seleccionada.
+
+    Devuelve False cuando se solicita salir y True en cualquier otro caso,
+    para mantener activo el menú.
+    """
+    if opcion == "1":
+        print(
+            "Registro seleccionado. "
+            "La captura de datos se incorporará en la siguiente tarea."
+        )
+    elif opcion == "2":
+        print(
+            "Consulta por zona seleccionada. "
+            "Esta funcionalidad se incorporará en el Sprint 2."
+        )
+    elif opcion == "3":
+        print("Saliendo de la aplicación. ¡Hasta pronto!")
+        return False
+    else:
+        print("Opción no válida. Selecciona 1, 2 o 3.")
+
+    return True
 
 
 def main():
-    """Inicia la aplicación (por implementar)."""
-    print("APP CLIMÁTICA — versión inicial")
-    print("El equipo desarrollará aquí el menú principal.")
+    """Inicia el menú y permite navegar hasta que el usuario salga."""
+    while True:
+        mostrar_menu()
+        opcion = input("Selecciona una opción: ").strip()
+
+        if not ejecutar_opcion(opcion):
+            break
 
 
 if __name__ == "__main__":
