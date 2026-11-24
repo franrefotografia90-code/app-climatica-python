@@ -1,5 +1,7 @@
 """Punto de entrada y menú principal de la aplicación climática."""
 
+import math
+
 
 def mostrar_menu():
     """Muestra las opciones principales disponibles en la aplicación."""
@@ -9,12 +11,63 @@ def mostrar_menu():
     print("3. Salir")
 
 
+def _solicitar_campo_no_vacio(prompt, nombre_campo):
+    """Solicita texto y vuelve a preguntar mientras el campo esté vacío."""
+    while True:
+        valor = input(prompt).strip()
+        if valor:
+            return valor
+        print(
+            f"El campo {nombre_campo} no puede estar vacío. "
+            "Inténtalo de nuevo."
+        )
+
+
+def _solicitar_numero(prompt, nombre_campo):
+    """Solicita una medición numérica, aceptando coma o punto decimal."""
+    while True:
+        valor = input(prompt).strip()
+        if not valor:
+            print(
+                f"El campo {nombre_campo} no puede estar vacío. "
+                "Inténtalo de nuevo."
+            )
+            continue
+
+        try:
+            numero = float(valor.replace(",", "."))
+        except ValueError:
+            print(f"El campo {nombre_campo} debe ser un número. Inténtalo de nuevo.")
+            continue
+
+        if not math.isfinite(numero):
+            print(
+                f"El campo {nombre_campo} debe ser un número válido. "
+                "Inténtalo de nuevo."
+            )
+            continue
+
+        return numero
+
+
+def solicitar_registro():
+    """Solicita los seis campos y devuelve un registro sin validarlo ni guardarlo."""
+    print("Registro seleccionado. Introduce los datos climáticos:")
+    return {
+        "fecha": _solicitar_campo_no_vacio("Fecha (AAAA-MM-DD): ", "fecha"),
+        "zona": _solicitar_campo_no_vacio("Zona: ", "zona"),
+        "temperatura": _solicitar_numero("Temperatura (°C): ", "temperatura"),
+        "humedad": _solicitar_numero("Humedad (%): ", "humedad"),
+        "viento": _solicitar_numero("Viento (km/h): ", "viento"),
+        "lluvia": _solicitar_numero("Lluvia (mm): ", "lluvia"),
+    }
+
+
 def registrar_datos():
-    """Punto de entrada del flujo de registro (se completará en S1-02)."""
-    print(
-        "Registro seleccionado. "
-        "La captura de datos se incorporará en la siguiente tarea."
-    )
+    """Recoge un registro y lo devuelve preparado para el flujo de validación."""
+    registro = solicitar_registro()
+    print("Datos recogidos y listos para validación. Todavía no se han guardado.")
+    return registro
 
 
 def consultar_por_zona():
