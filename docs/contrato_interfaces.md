@@ -61,10 +61,11 @@ Comprueba que la zona es una cadena de texto no vacía y no contiene únicamente
 
 Comprueba que:
 - El registro es un diccionario.
-- Contiene los seis campos acordados.
+- Contiene exactamente los seis campos acordados; rechaza campos ausentes y claves adicionales.
 - Los tipos son correctos.
 - Fecha y zona cumplen sus validaciones.
 - Los valores numéricos respetan los rangos establecidos.
+- Los valores numéricos son finitos y no booleanos.
 
 ### Rangos de validación
 
@@ -82,6 +83,8 @@ La validación devolverá únicamente el primer error encontrado, siguiendo un o
 ```
 
 La validación no guardará ni modificará el registro.
+
+**Distinción entre validación y alertas:** los rangos anteriores determinan si una medición es admisible para el registro. Los umbrales de alertas son independientes y se aplican posteriormente a registros válidos. Por ejemplo, 48 °C está dentro del rango de temperatura permitido y supera el umbral de alerta por calor (>40 °C): se registra y puede activar una alerta. Una medición fuera del rango de validación, como 80 °C o humedad del 110 %, se rechaza como posible dato incoherente.
 
 ## 4. Módulo `almacenamiento.py`
 
@@ -166,7 +169,7 @@ Gestiona el menú y coordina las llamadas a los demás módulos. No duplica la l
 
 1. `main.py` solicita los datos y construye el diccionario.
 2. `validaciones.py` comprueba el registro.
-3. Si no es válido, se informa del primer error y se permite corregirlo.
+3. Si no es válido, se informa del primer error y se permite corregirlo volviendo a solicitar los seis campos.
 4. `almacenamiento.py` carga los registros existentes.
 5. Se comprueba si existe la combinación fecha + zona.
 6. Si no existe, se incorpora el registro y se guarda la lista completa.
