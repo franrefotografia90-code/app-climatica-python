@@ -1,6 +1,7 @@
 """Punto de entrada y menú principal de la aplicación climática."""
 
 import math
+from validaciones import validar_fecha, validar_zona
 
 
 def mostrar_menu():
@@ -12,16 +13,33 @@ def mostrar_menu():
 
 
 def _solicitar_campo_no_vacio(prompt, nombre_campo):
-    """Solicita texto y vuelve a preguntar mientras el campo esté vacío."""
+    """Solicita texto y valida la fecha o la zona inmediatamente."""
+
     while True:
         valor = input(prompt).strip()
-        if valor:
-            return valor
-        print(
-            f"El campo {nombre_campo} no puede estar vacío. "
-            "Inténtalo de nuevo."
-        )
 
+        if not valor:
+            print(
+                f"El campo {nombre_campo} no puede estar vacío. "
+                "Inténtalo de nuevo."
+            )
+            continue
+
+        if nombre_campo == "fecha":
+            valida, mensaje = validar_fecha(valor)
+
+            if not valida:
+                print(mensaje)
+                continue
+
+        if nombre_campo == "zona":
+            valida, mensaje = validar_zona(valor)
+
+            if not valida:
+                print(mensaje)
+                continue
+
+        return valor
 
 def _solicitar_numero(prompt, nombre_campo):
     """Solicita una medición numérica, aceptando coma o punto decimal."""
@@ -64,11 +82,27 @@ def solicitar_registro():
 
 
 def registrar_datos():
-    """Recoge un registro y lo devuelve preparado para el flujo de validación."""
-    registro = solicitar_registro()
-    print("Datos recogidos y listos para validación. Todavía no se han guardado.")
-    return registro
+    """Recoge un registro y valida la fecha y la zona."""
 
+    registro = solicitar_registro()
+
+    valida, mensaje = validar_fecha(registro["fecha"])
+
+    if not valida:
+        print(mensaje)
+        return
+
+    valida, mensaje = validar_zona(registro["zona"])
+
+    if not valida:
+        print(mensaje)
+        return
+
+    print("Fecha y zona válidas.")
+    print("Datos recogidos y listos para validación.")
+    print("Todavía no se han guardado.")
+
+    return registro
 
 def consultar_por_zona():
     """Punto de entrada del flujo de consulta (se completará en Sprint 2)."""
