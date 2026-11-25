@@ -1,0 +1,42 @@
+name: Ollama PR review
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ollama-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.sender.type != 'Bot' && github.event.pull_request.draft == false
+    runs-on: [self-hosted, macOS, ollama]
+    timeout-minutes: 30
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check local Ollama model
+        run: ollama show gpt-oss:latest
+
+      - name: Install PR-Agent
+        run: python -m pip install --disable-pip-version-check "pr-agent[github]==0.50.0"
+
+      - name: Review pull request
+        env:
+          GITHUB__USER_TOKEN: ${{ github.token }}
+          CONFIG__MODEL: ollama/gpt-oss:latest
+          CONFIG__FALLBACK_MODELS: "[]"
+          CONFIG__CUSTOM_MODEL_MAX_TOKENS: "8192"
+          OLLAMA__API_BASE: http://127.0.0.1:11434
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: python -m pr_agent.cli --pr_url "$PR_URL" review
