@@ -67,7 +67,6 @@ def validar_registro(registro: dict) -> tuple[bool, str]:
         "viento",
         "lluvia",
     )
-    claves_recibidas = set(registro)
     claves_esperadas = set(campos)
 
     faltantes = [campo for campo in campos if campo not in registro]
