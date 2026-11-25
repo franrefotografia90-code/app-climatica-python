@@ -35,7 +35,9 @@ def _validar_numero(valor, nombre_campo: str, minimo: float, maximo=None):
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
         return False, f"El campo {nombre_campo} debe ser un número"
 
-    if not math.isfinite(valor):
+    # Los enteros de Python tienen precisión arbitraria; comprobar finitud
+    # solo en float evita OverflowError con enteros extremadamente grandes.
+    if isinstance(valor, float) and not math.isfinite(valor):
         return False, f"El campo {nombre_campo} debe ser un número válido"
 
     if maximo is None:
@@ -50,8 +52,9 @@ def _validar_numero(valor, nombre_campo: str, minimo: float, maximo=None):
 def validar_registro(registro: dict) -> tuple[bool, str]:
     """Valida estructura, fecha, zona y mediciones; devuelve el primer error.
 
-    Orden: estructura, campos obligatorios, fecha, zona, temperatura,
-    humedad, viento y lluvia. No modifica ni guarda el registro.
+    El diccionario debe contener exactamente las seis claves del contrato.
+    Orden: estructura, claves, fecha, zona, temperatura, humedad, viento y
+    lluvia. No modifica ni persiste el registro.
     """
     if not isinstance(registro, dict):
         return False, "El registro debe ser un diccionario"
@@ -64,10 +67,16 @@ def validar_registro(registro: dict) -> tuple[bool, str]:
         "viento",
         "lluvia",
     )
+    claves_recibidas = set(registro)
+    claves_esperadas = set(campos)
 
-    for campo in campos:
-        if campo not in registro:
-            return False, f"Falta el campo obligatorio: {campo}"
+    faltantes = [campo for campo in campos if campo not in registro]
+    if faltantes:
+        return False, f"Falta el campo obligatorio: {faltantes[0]}"
+
+    extras = [campo for campo in registro if campo not in claves_esperadas]
+    if extras:
+        return False, f"El registro contiene un campo no permitido: {extras[0]}"
 
     valida, mensaje = validar_fecha(registro["fecha"])
     if not valida:
