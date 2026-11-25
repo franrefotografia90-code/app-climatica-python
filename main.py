@@ -1,7 +1,7 @@
 """Punto de entrada y menú principal de la aplicación climática."""
 
 import math
-from validaciones import validar_fecha, validar_zona
+from validaciones import validar_fecha, validar_zona, validar_registro
 
 
 def mostrar_menu():
@@ -14,7 +14,6 @@ def mostrar_menu():
 
 def _solicitar_campo_no_vacio(prompt, nombre_campo):
     """Solicita texto y valida la fecha o la zona inmediatamente."""
-
     while True:
         valor = input(prompt).strip()
 
@@ -27,19 +26,18 @@ def _solicitar_campo_no_vacio(prompt, nombre_campo):
 
         if nombre_campo == "fecha":
             valida, mensaje = validar_fecha(valor)
-
             if not valida:
                 print(mensaje)
                 continue
 
         if nombre_campo == "zona":
             valida, mensaje = validar_zona(valor)
-
             if not valida:
                 print(mensaje)
                 continue
 
         return valor
+
 
 def _solicitar_numero(prompt, nombre_campo):
     """Solicita una medición numérica, aceptando coma o punto decimal."""
@@ -55,7 +53,10 @@ def _solicitar_numero(prompt, nombre_campo):
         try:
             numero = float(valor.replace(",", "."))
         except ValueError:
-            print(f"El campo {nombre_campo} debe ser un número. Inténtalo de nuevo.")
+            print(
+                f"El campo {nombre_campo} debe ser un número. "
+                "Inténtalo de nuevo."
+            )
             continue
 
         if not math.isfinite(numero):
@@ -69,7 +70,7 @@ def _solicitar_numero(prompt, nombre_campo):
 
 
 def solicitar_registro():
-    """Solicita los seis campos y devuelve un registro sin validarlo ni guardarlo."""
+    """Solicita los seis campos y devuelve el diccionario construido."""
     print("Registro seleccionado. Introduce los datos climáticos:")
     return {
         "fecha": _solicitar_campo_no_vacio("Fecha (AAAA-MM-DD): ", "fecha"),
@@ -82,27 +83,23 @@ def solicitar_registro():
 
 
 def registrar_datos():
-    """Recoge un registro y valida la fecha y la zona."""
+    """Recoge y valida el registro; permite repetirlo si hay errores."""
+    while True:
+        registro = solicitar_registro()
+        valida, mensaje = validar_registro(registro)
 
-    registro = solicitar_registro()
+        if valida:
+            print("Registro válido.")
+            print("Datos recogidos y listos para almacenamiento.")
+            print("Todavía no se han guardado.")
+            return registro
 
-    valida, mensaje = validar_fecha(registro["fecha"])
-
-    if not valida:
         print(mensaje)
-        return
+        print(
+            "El registro no es válido. Vuelve a introducir los seis campos "
+            "para corregirlo."
+        )
 
-    valida, mensaje = validar_zona(registro["zona"])
-
-    if not valida:
-        print(mensaje)
-        return
-
-    print("Fecha y zona válidas.")
-    print("Datos recogidos y listos para validación.")
-    print("Todavía no se han guardado.")
-
-    return registro
 
 def consultar_por_zona():
     """Punto de entrada del flujo de consulta (se completará en Sprint 2)."""
