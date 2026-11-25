@@ -96,6 +96,34 @@ def test_rechaza_campo_obligatorio_ausente():
     assert "humedad" in mensaje
 
 
+def test_rechaza_claves_adicionales():
+    registro = registro_valido(sensor="estacion-01")
+
+    valido, mensaje = validar_registro(registro)
+
+    assert valido is False
+    assert "sensor" in mensaje
+    assert "no permitido" in mensaje
+
+
+def test_acepta_exactamente_las_seis_claves_del_contrato():
+    registro = registro_valido()
+
+    valido, _ = validar_registro(registro)
+
+    assert valido is True
+    assert len(registro) == 6
+
+
+def test_entero_extremadamente_grande_se_rechaza_por_rango_sin_excepcion():
+    registro = registro_valido(temperatura=10**1000)
+
+    valido, mensaje = validar_registro(registro)
+
+    assert valido is False
+    assert "temperatura" in mensaje.lower()
+
+
 def test_no_modifica_el_registro_recibido():
     registro = registro_valido()
     copia = registro.copy()
