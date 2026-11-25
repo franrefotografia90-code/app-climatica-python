@@ -13,16 +13,33 @@ def mostrar_menu():
 
 
 def _solicitar_campo_no_vacio(prompt, nombre_campo):
-    """Solicita texto y vuelve a preguntar mientras el campo esté vacío."""
+    """Solicita texto y valida la fecha o la zona inmediatamente."""
+
     while True:
         valor = input(prompt).strip()
-        if valor:
-            return valor
-        print(
-            f"El campo {nombre_campo} no puede estar vacío. "
-            "Inténtalo de nuevo."
-        )
 
+        if not valor:
+            print(
+                f"El campo {nombre_campo} no puede estar vacío. "
+                "Inténtalo de nuevo."
+            )
+            continue
+
+        if nombre_campo == "fecha":
+            valida, mensaje = validar_fecha(valor)
+
+            if not valida:
+                print(mensaje)
+                continue
+
+        if nombre_campo == "zona":
+            valida, mensaje = validar_zona(valor)
+
+            if not valida:
+                print(mensaje)
+                continue
+
+        return valor
 
 def _solicitar_numero(prompt, nombre_campo):
     """Solicita una medición numérica, aceptando coma o punto decimal."""
@@ -82,7 +99,8 @@ def registrar_datos():
         return
 
     print("Fecha y zona válidas.")
-    print("Datos recogidos y listos para continuar.")
+    print("Datos recogidos y listos para validación.")
+    print("Todavía no se han guardado.")
 
     return registro
 
