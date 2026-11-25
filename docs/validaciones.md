@@ -3,6 +3,12 @@
 Este módulo centraliza las reglas de validación definidas en
 `docs/contrato_interfaces.md`.
 
+## Estructura del registro
+
+El registro debe ser un diccionario con exactamente estas seis claves:
+`fecha`, `zona`, `temperatura`, `humedad`, `viento` y `lluvia`.
+Se rechazan tanto los campos obligatorios ausentes como las claves adicionales.
+
 ## Rangos admitidos
 
 | Campo | Tipo admitido | Rango |
@@ -13,7 +19,20 @@ Este módulo centraliza las reglas de validación definidas en
 | Lluvia | `int` o `float` (no booleano) | Mayor o igual a 0 mm |
 
 Los valores deben ser numéricos y finitos. Se rechazan cadenas de texto,
-entradas vacías, booleanos, `NaN` e infinitos.
+entradas vacías, booleanos, `NaN` e infinitos. Se admiten números enteros y
+decimales; durante la captura se acepta coma o punto como separador decimal.
+
+## Validación y alertas
+
+Los rangos anteriores son límites de validación de calidad de los datos.
+Los umbrales de alerta son reglas distintas: un registro válido puede activar
+una alerta sin ser rechazado. Por ejemplo, una temperatura de 48 °C está
+dentro del rango admitido (-20 a 50 °C) y supera el umbral de calor (>40 °C),
+por lo que debe poder registrarse y posteriormente generar la alerta
+correspondiente.
+
+Los valores fuera de los rangos de validación se rechazan, aunque sean
+numéricos, de acuerdo con los requisitos del proyecto.
 
 ## Interfaces
 
@@ -21,9 +40,12 @@ entradas vacías, booleanos, `NaN` e infinitos.
 - `validar_zona(zona: str) -> tuple[bool, str]`
 - `validar_registro(registro: dict) -> tuple[bool, str]`
 
-`validar_registro` comprueba primero la estructura y los campos obligatorios,
+`validar_registro` comprueba primero la estructura y las seis claves exactas,
 después fecha y zona, y finalmente temperatura, humedad, viento y lluvia.
 Devuelve únicamente el primer error y no modifica ni guarda el registro.
+
+En el flujo de consola, si el registro completo no supera la validación,
+se muestra el primer error y se solicita de nuevo el conjunto de seis campos.
 
 ## Ejecución de pruebas
 
@@ -34,5 +56,5 @@ python -m pytest -v
 ```
 
 Las pruebas cubren los límites incluidos, valores fuera de rango, tipos
-incorrectos, booleanos, valores no finitos, campos ausentes, primer error y
-ausencia de modificaciones del registro.
+incorrectos, booleanos, valores no finitos, claves ausentes o adicionales,
+primer error, reintento de captura y ausencia de modificaciones del registro.

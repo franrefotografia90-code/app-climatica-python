@@ -35,7 +35,7 @@ def test_opciones_de_registro_y_consulta_muestran_su_flujo(monkeypatch, capsys):
 
     salida = capsys.readouterr().out
     assert "Registro seleccionado" in salida
-    assert "listos para validación" in salida
+    assert "Registro válido" in salida
     assert "Todavía no se han guardado" in salida
     assert "Consulta por zona seleccionada" in salida
 
@@ -74,3 +74,26 @@ def test_solicitar_registro_reintenta_campos_vacios_y_mediciones_invalidas(
     assert "El campo zona no puede estar vacío" in salida
     assert "El campo temperatura debe ser un número" in salida
     assert "El campo humedad no puede estar vacío" in salida
+
+
+def test_registrar_datos_repite_el_registro_si_una_medicion_supera_el_rango(
+    monkeypatch, capsys
+):
+    respuestas = iter(
+        [
+            # Primer intento: temperatura fuera del rango admitido.
+            "2026-11-23", "Centro", "80", "65", "15", "0",
+            # Segundo intento: registro corregido.
+            "2026-11-23", "Centro", "48", "65", "15", "0",
+        ]
+    )
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+
+    registro = main.registrar_datos()
+
+    assert registro["temperatura"] == 48.0
+    salida = capsys.readouterr().out
+    assert "entre -20 y 50" in salida
+    assert "Vuelve a introducir los seis campos" in salida
+    assert "Registro válido" in salida
+    assert "Todavía no se han guardado" in salida
