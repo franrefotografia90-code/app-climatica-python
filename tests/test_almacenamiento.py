@@ -123,3 +123,54 @@ def test_guardar_registros_exitoso(tmp_path):
 
     cargados = cargar_registros(str(archivo))
     assert cargados == datos
+
+
+
+def test_cargar_registros_archivo_existente_vacio_se_considera_corrupto(
+    tmp_path,
+):
+    """Un archivo existente vacío no debe confundirse con uno inexistente."""
+    archivo = tmp_path / "vacio.json"
+    archivo.write_text("", encoding="utf-8")
+
+    with pytest.raises(AlmacenamientoError):
+        cargar_registros(str(archivo))
+
+
+def test_guardar_registros_fallo_al_reemplazar_conserva_original(
+    monkeypatch, tmp_path
+):
+    """Si falla el reemplazo atómico, el JSON original permanece intacto."""
+    import app_climatica.almacenamiento as almacenamiento
+
+    archivo = tmp_path / "registros.json"
+    original = [{"fecha": "2026-11-22", "zona": "Norte"}]
+    archivo.write_text(json.dumps(original), encoding="utf-8")
+
+    def reemplazo_fallido(origen, destino):
+        raise OSError("fallo simulado al reemplazar")
+
+    monkeypatch.setattr(almacenamiento.os, "replace", reemplazo_fallido)
+
+    exito, mensaje = guardar_registros(
+        [{"fecha": "2026-11-23", "zona": "Centro"}], str(archivo)
+    )
+
+    assert exito is False
+    assert "fallo simulado" in mensaje
+    assert json.loads(archivo.read_text(encoding="utf-8")) == original
+    assert not (tmp_path / "registros.json.tmp").exists()
+
+
+def test_guardar_registros_datos_no_serializables_conserva_original(tmp_path):
+    """Un error de serialización no debe destruir el archivo previo."""
+    archivo = tmp_path / "registros.json"
+    original = [{"fecha": "2026-11-22", "zona": "Norte"}]
+    archivo.write_text(json.dumps(original), encoding="utf-8")
+
+    exito, mensaje = guardar_registros([{"dato": object()}], str(archivo))
+
+    assert exito is False
+    assert "Error al guardar" in mensaje
+    assert json.loads(archivo.read_text(encoding="utf-8")) == original
+    assert not (tmp_path / "registros.json.tmp").exists()
