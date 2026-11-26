@@ -1,6 +1,6 @@
 import pytest
 
-from validaciones import validar_fecha, validar_zona
+from app_climatica.validaciones import validar_fecha, validar_zona
 
 
 @pytest.mark.parametrize(

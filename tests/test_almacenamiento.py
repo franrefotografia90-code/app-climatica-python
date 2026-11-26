@@ -11,7 +11,7 @@ Cubre:
 
 import json
 import pytest
-from almacenamiento import (
+from app_climatica.almacenamiento import (
     cargar_registros,
     guardar_registros,
     existe_registro,

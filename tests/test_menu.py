@@ -1,6 +1,6 @@
 """Pruebas del menú principal de la aplicación climática."""
 
-import main
+from app_climatica import cli as main
 
 
 def test_menu_muestra_las_tres_opciones(monkeypatch, capsys):
