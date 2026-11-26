@@ -1,8 +1,19 @@
 """Punto de entrada y menú principal de la aplicación climática."""
 
 import math
+from pathlib import Path
 
+from .almacenamiento import (
+    AlmacenamientoError,
+    cargar_registros,
+    existe_registro,
+    guardar_registros,
+)
 from .validaciones import validar_fecha, validar_zona, validar_registro
+
+
+# La ruta no depende del directorio desde el que se lance Python.
+RUTA_REGISTROS = Path(__file__).resolve().parents[2] / "data" / "registros.json"
 
 
 def mostrar_menu():
@@ -94,12 +105,42 @@ def solicitar_registro() -> dict:
         )
 
 
-def registrar_datos():
-    """Recoge un registro válido sin persistirlo."""
+def registrar_datos(ruta=None):
+    """Valida, comprueba duplicados y persiste un registro climático.
+
+    Args:
+        ruta: Ruta opcional del JSON. Si no se indica, usa el archivo de datos
+            del proyecto. El parámetro permite aislar las pruebas con tmp_path.
+
+    Returns:
+        dict | None: El registro guardado, o None si hubo duplicado o error.
+    """
     registro = solicitar_registro()
     print("Registro válido.")
-    print("Datos recogidos y listos para almacenamiento.")
-    print("Todavía no se han guardado.")
+
+    ruta_datos = ruta if ruta is not None else RUTA_REGISTROS
+
+    try:
+        registros = cargar_registros(ruta_datos)
+    except AlmacenamientoError as error:
+        print(f"No se pudieron cargar los registros. No se ha guardado nada: {error}")
+        return None
+
+    if existe_registro(registros, registro["fecha"], registro["zona"]):
+        print(
+            "Registro duplicado: ya existe una observación para esa fecha y "
+            "zona. No se ha guardado ningún duplicado."
+        )
+        return None
+
+    registros.append(registro)
+    guardado, mensaje = guardar_registros(registros, ruta_datos)
+
+    if not guardado:
+        print(f"No se pudo guardar el registro: {mensaje}")
+        return None
+
+    print("Registro guardado correctamente.")
     return registro
 
 
