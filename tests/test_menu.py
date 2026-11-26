@@ -69,6 +69,15 @@ def test_solicitar_registro_reintenta_campos_vacios_y_mediciones_invalidas(
         "viento": 15.0,
         "lluvia": 0.0,
     }
+    assert set(registro) == {
+        "fecha", "zona", "temperatura", "humedad", "viento", "lluvia"
+    }
+    assert isinstance(registro["fecha"], str)
+    assert isinstance(registro["zona"], str)
+    assert all(
+        isinstance(registro[campo], float)
+        for campo in ("temperatura", "humedad", "viento", "lluvia")
+    )
     salida = capsys.readouterr().out
     assert "El campo fecha no puede estar vacío" in salida
     assert "El campo zona no puede estar vacío" in salida
@@ -97,3 +106,20 @@ def test_registrar_datos_repite_el_registro_si_una_medicion_supera_el_rango(
     assert "Vuelve a introducir los seis campos" in salida
     assert "Registro válido" in salida
     assert "Todavía no se han guardado" in salida
+
+
+def test_solicitar_registro_no_devuelve_mediciones_fuera_de_rango(
+    monkeypatch, capsys
+):
+    respuestas = iter(
+        [
+            "2026-11-23", "Centro", "80", "65", "15", "0",
+            "2026-11-23", "Centro", "48", "65", "15", "0",
+        ]
+    )
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+
+    registro = main.solicitar_registro()
+
+    assert registro["temperatura"] == 48.0
+    assert "entre -20 y 50" in capsys.readouterr().out
