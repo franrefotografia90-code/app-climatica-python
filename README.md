@@ -8,25 +8,37 @@ Aplicación de consola en Python para registrar, validar y consultar datos clim�
 
 La aplicación permitirá registrar observaciones climáticas con fecha, zona geográfica, temperatura (°C), humedad (%), viento (km/h) y lluvia (mm). También deberá consultar registros por zona y generar alertas de calor, viento y lluvia.
 
-## Estructura inicial
+## Estructura del proyecto
 
 ```text
 app-climatica-python/
-├── main.py
-├── validaciones.py
-├── almacenamiento.py
-├── consultas.py
-├── alertas.py
+├── src/
+│   └── app_climatica/         # Código del paquete instalable
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── cli.py             # Menú y coordinación de flujos
+│       ├── validaciones.py    # Reglas de validación
+│       ├── almacenamiento.py  # Persistencia JSON
+│       ├── consultas.py       # Consultas
+│       └── alertas.py         # Alertas
+├── main.py                    # Lanzador compatible
 ├── data/
 │   └── registros.json
-├── tests/
+├── tests/                     # Pruebas organizadas por módulo
+├── docs/                      # Contratos y documentación
 ├── requirements.txt
 ├── .gitignore
 ├── dailies.md
 └── retrospectivas.md
 ```
 
-Los módulos son un **esqueleto inicial**. El equipo debe acordar las interfaces y desarrollar las funcionalidades durante los sprints.
+Los módulos están agrupados en el paquete `app_climatica` y mantienen
+responsabilidades separadas. `main.py` en la raíz conserva el comando de
+inicio existente; el paquete también se puede ejecutar directamente.
+
+La interfaz de consola coordina los flujos y usa los módulos de validación y
+almacenamiento. Las reglas de esos módulos se pueden probar sin iniciar el
+menú. Las pruebas siguen agrupadas por área dentro de `tests/`.
 
 ## Preparar el entorno
 
@@ -39,7 +51,7 @@ Requiere Python 3.10 o superior.
    cd app-climatica-python
    ```
 
-2. Crear y activar un entorno virtual:
+2. Crear y activar el entorno de Python que usarás para el proyecto:
 
    **Windows (PowerShell):**
    ```powershell
@@ -53,9 +65,10 @@ Requiere Python 3.10 o superior.
    source .venv/bin/activate
    ```
 
-3. Instalar dependencias:
+3. Instalar el paquete en modo editable y las dependencias de desarrollo:
 
    ```bash
+   python -m pip install -e .
    python -m pip install -r requirements.txt
    ```
 
@@ -65,11 +78,19 @@ Requiere Python 3.10 o superior.
 python main.py
 ```
 
-En esta fase solo se muestra un mensaje de inicio; las funcionalidades del MVP están pendientes.
+También puedes iniciar la aplicación como paquete:
+
+```bash
+python -m app_climatica
+```
+
+El menú permite capturar y validar registros climáticos. La captura todavía
+no persiste los datos; la consulta por zona y las alertas se incorporarán en
+las siguientes tareas.
 
 ## Ejecutar pruebas
 
-Cuando el equipo incorpore las pruebas automatizadas:
+Para ejecutar la suite automatizada:
 
 ```bash
 pytest
@@ -85,4 +106,5 @@ pytest
 
 ## Estado
 
-**Inicialización del repositorio completada.** Pendiente: acordar contratos de funciones, repartir tareas del Sprint 1 e implementar el registro y guardado seguro de datos.
+La estructura del paquete conserva el lanzador existente y permite añadir
+funcionalidades manteniendo sus responsabilidades separadas.

@@ -1,6 +1,6 @@
 import pytest
 
-from validaciones import validar_registro
+from app_climatica.validaciones import validar_registro
 
 
 def registro_valido(**cambios):
