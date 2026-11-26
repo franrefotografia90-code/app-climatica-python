@@ -69,29 +69,21 @@ def _solicitar_numero(prompt, nombre_campo):
         return numero
 
 
-def solicitar_registro():
-    """Solicita los seis campos y devuelve el diccionario construido."""
+def solicitar_registro() -> dict:
+    """Solicita los seis campos y devuelve solo un registro válido."""
     print("Registro seleccionado. Introduce los datos climáticos:")
-    return {
-        "fecha": _solicitar_campo_no_vacio("Fecha (AAAA-MM-DD): ", "fecha"),
-        "zona": _solicitar_campo_no_vacio("Zona: ", "zona"),
-        "temperatura": _solicitar_numero("Temperatura (°C): ", "temperatura"),
-        "humedad": _solicitar_numero("Humedad (%): ", "humedad"),
-        "viento": _solicitar_numero("Viento (km/h): ", "viento"),
-        "lluvia": _solicitar_numero("Lluvia (mm): ", "lluvia"),
-    }
-
-
-def registrar_datos():
-    """Recoge y valida el registro; permite repetirlo si hay errores."""
     while True:
-        registro = solicitar_registro()
-        valida, mensaje = validar_registro(registro)
+        registro = {
+            "fecha": _solicitar_campo_no_vacio("Fecha (AAAA-MM-DD): ", "fecha"),
+            "zona": _solicitar_campo_no_vacio("Zona: ", "zona"),
+            "temperatura": _solicitar_numero("Temperatura (°C): ", "temperatura"),
+            "humedad": _solicitar_numero("Humedad (%): ", "humedad"),
+            "viento": _solicitar_numero("Viento (km/h): ", "viento"),
+            "lluvia": _solicitar_numero("Lluvia (mm): ", "lluvia"),
+        }
 
+        valida, mensaje = validar_registro(registro)
         if valida:
-            print("Registro válido.")
-            print("Datos recogidos y listos para almacenamiento.")
-            print("Todavía no se han guardado.")
             return registro
 
         print(mensaje)
@@ -99,6 +91,15 @@ def registrar_datos():
             "El registro no es válido. Vuelve a introducir los seis campos "
             "para corregirlo."
         )
+
+
+def registrar_datos():
+    """Recoge un registro válido sin persistirlo."""
+    registro = solicitar_registro()
+    print("Registro válido.")
+    print("Datos recogidos y listos para almacenamiento.")
+    print("Todavía no se han guardado.")
+    return registro
 
 
 def consultar_por_zona():

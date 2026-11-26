@@ -44,8 +44,10 @@ numéricos, de acuerdo con los requisitos del proyecto.
 después fecha y zona, y finalmente temperatura, humedad, viento y lluvia.
 Devuelve únicamente el primer error y no modifica ni guarda el registro.
 
-En el flujo de consola, si el registro completo no supera la validación,
-se muestra el primer error y se solicita de nuevo el conjunto de seis campos.
+En el flujo de consola, `solicitar_registro()` valida el diccionario completo
+antes de devolverlo. Si no supera la validación, se muestra el primer error y
+se solicita de nuevo el conjunto de seis campos. De esta forma,
+`registrar_datos()` solo recibe un registro válido y todavía no lo persiste.
 
 ## Ejecución de pruebas
 
