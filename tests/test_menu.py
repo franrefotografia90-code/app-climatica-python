@@ -1,6 +1,12 @@
-"""Pruebas del menú principal de la aplicación climática."""
+"""Pruebas del menú y de la integración con el almacenamiento JSON."""
+
+import json
 
 from app_climatica import cli as main
+
+
+def _respuestas_registro(fecha="2026-11-23", zona="Centro", temperatura="28.5"):
+    return [fecha, zona, temperatura, "65", "15", "0"]
 
 
 def test_menu_muestra_las_tres_opciones(monkeypatch, capsys):
@@ -25,19 +31,24 @@ def test_opcion_no_valida_no_cierra_la_aplicacion(monkeypatch, capsys):
     assert "Saliendo de la aplicación" in salida
 
 
-def test_opciones_de_registro_y_consulta_muestran_su_flujo(monkeypatch, capsys):
+def test_opciones_de_registro_y_consulta_muestran_su_flujo(
+    monkeypatch, capsys, tmp_path
+):
+    monkeypatch.setattr(main, "RUTA_REGISTROS", tmp_path / "registros.json")
     respuestas = iter(
-        ["1", "2026-11-23", "Centro", "28.5", "65", "15", "0", "2", "3"]
+        ["1", *_respuestas_registro(), "2", "3"]
     )
     monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
 
     main.main()
 
     salida = capsys.readouterr().out
-    assert "Registro seleccionado" in salida
+    datos = json.loads((tmp_path / "registros.json").read_text(encoding="utf-8"))
     assert "Registro válido" in salida
-    assert "Todavía no se han guardado" in salida
+    assert "Registro guardado correctamente" in salida
     assert "Consulta por zona seleccionada" in salida
+    assert len(datos) == 1
+    assert datos[0]["zona"] == "Centro"
 
 
 def test_solicitar_registro_reintenta_campos_vacios_y_mediciones_invalidas(
@@ -45,16 +56,11 @@ def test_solicitar_registro_reintenta_campos_vacios_y_mediciones_invalidas(
 ):
     respuestas = iter(
         [
-            "   ",
-            "2026-11-23",
-            "",
-            "Centro",
-            "veintiocho",
-            "28,5",
-            "",
-            "65",
-            "15",
-            "0",
+            "   ", "2026-11-23",
+            "", "Centro",
+            "veintiocho", "28,5",
+            "", "65",
+            "15", "0",
         ]
     )
     monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
@@ -86,8 +92,9 @@ def test_solicitar_registro_reintenta_campos_vacios_y_mediciones_invalidas(
 
 
 def test_registrar_datos_repite_el_registro_si_una_medicion_supera_el_rango(
-    monkeypatch, capsys
+    monkeypatch, capsys, tmp_path
 ):
+    monkeypatch.setattr(main, "RUTA_REGISTROS", tmp_path / "registros.json")
     respuestas = iter(
         [
             # Primer intento: temperatura fuera del rango admitido.
@@ -105,7 +112,7 @@ def test_registrar_datos_repite_el_registro_si_una_medicion_supera_el_rango(
     assert "entre -20 y 50" in salida
     assert "Vuelve a introducir los seis campos" in salida
     assert "Registro válido" in salida
-    assert "Todavía no se han guardado" in salida
+    assert "Registro guardado correctamente" in salida
 
 
 def test_solicitar_registro_no_devuelve_mediciones_fuera_de_rango(
@@ -123,3 +130,79 @@ def test_solicitar_registro_no_devuelve_mediciones_fuera_de_rango(
 
     assert registro["temperatura"] == 48.0
     assert "entre -20 y 50" in capsys.readouterr().out
+
+
+def test_registrar_datos_conserva_registros_anteriores(
+    monkeypatch, tmp_path
+):
+    ruta = tmp_path / "registros.json"
+    anterior = {
+        "fecha": "2026-11-22", "zona": "Norte", "temperatura": 17.0,
+        "humedad": 70.0, "viento": 8.0, "lluvia": 1.0,
+    }
+    ruta.write_text(json.dumps([anterior]), encoding="utf-8")
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+    respuestas = iter(_respuestas_registro(fecha="2026-11-23", zona="Centro"))
+
+    resultado = main.registrar_datos(ruta)
+
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    assert resultado["zona"] == "Centro"
+    assert datos == [anterior, resultado]
+
+
+def test_registrar_datos_rechaza_duplicado_sin_modificar_json(
+    monkeypatch, capsys, tmp_path
+):
+    ruta = tmp_path / "registros.json"
+    anterior = {
+        "fecha": "2026-11-23", "zona": "Centro", "temperatura": 20.0,
+        "humedad": 60.0, "viento": 10.0, "lluvia": 0.0,
+    }
+    contenido_original = json.dumps([anterior])
+    ruta.write_text(contenido_original, encoding="utf-8")
+    respuestas = iter(_respuestas_registro(zona="  cENTRO  "))
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+
+    resultado = main.registrar_datos(ruta)
+
+    assert resultado is None
+    assert ruta.read_text(encoding="utf-8") == contenido_original
+    assert "Registro duplicado" in capsys.readouterr().out
+
+
+def test_registrar_datos_no_sobrescribe_json_corrupto(
+    monkeypatch, capsys, tmp_path
+):
+    ruta = tmp_path / "registros.json"
+    contenido_original = "{ JSON roto"
+    ruta.write_text(contenido_original, encoding="utf-8")
+    respuestas = iter(_respuestas_registro())
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+
+    resultado = main.registrar_datos(ruta)
+
+    assert resultado is None
+    assert ruta.read_text(encoding="utf-8") == contenido_original
+    assert "No se pudieron cargar los registros" in capsys.readouterr().out
+
+
+def test_registrar_datos_informa_fallo_de_escritura_y_conserva_json(
+    monkeypatch, capsys, tmp_path
+):
+    ruta = tmp_path / "registros.json"
+    anterior = [{"fecha": "2026-11-22", "zona": "Norte"}]
+    contenido_original = json.dumps(anterior)
+    ruta.write_text(contenido_original, encoding="utf-8")
+    respuestas = iter(_respuestas_registro())
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+    monkeypatch.setattr(
+        main, "guardar_registros",
+        lambda registros, ruta: (False, "fallo simulado de escritura"),
+    )
+
+    resultado = main.registrar_datos(ruta)
+
+    assert resultado is None
+    assert ruta.read_text(encoding="utf-8") == contenido_original
+    assert "fallo simulado de escritura" in capsys.readouterr().out

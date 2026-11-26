@@ -84,17 +84,28 @@ También puedes iniciar la aplicación como paquete:
 python -m app_climatica
 ```
 
-El menú permite capturar y validar registros climáticos. La captura todavía
-no persiste los datos; la consulta por zona y las alertas se incorporarán en
-las siguientes tareas.
+El menú permite capturar y validar registros climáticos y guardarlos en
+`data/registros.json`. Antes de guardar, la aplicación carga los datos
+existentes y evita duplicados por la combinación de fecha y zona (ignorando
+mayúsculas/minúsculas y espacios exteriores en la zona). Los registros previos
+se conservan.
+
+Si el archivo no existe, el primer registro crea el almacenamiento. Si el JSON
+existente está corrupto o tiene una estructura incorrecta, la aplicación
+muestra un error y no lo sustituye por una lista vacía.
+
+La consulta por zona y las alertas se incorporarán en las siguientes tareas.
 
 ## Ejecutar pruebas
 
 Para ejecutar la suite automatizada:
 
 ```bash
-pytest
+python -m pytest -v
 ```
+
+Las pruebas de integración utilizan archivos temporales; no modifican
+`data/registros.json`.
 
 ## Trabajo en equipo
 

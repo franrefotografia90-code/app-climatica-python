@@ -35,10 +35,9 @@ def cargar_registros(ruta: str = "data/registros.json") -> List[Dict[str, Any]]:
 
     try:
         with open(ruta, "r", encoding="utf-8") as archivo:
-            contenido = archivo.read().strip()
-            if not contenido:
-                # Archivo vacío se considera sin registros
-                return []
+            contenido = archivo.read()
+            # Un archivo existente pero vacío no equivale a uno inexistente:
+            # es JSON inválido y debe notificarse para evitar pérdida silenciosa.
             datos = json.loads(contenido)
     except PermissionError as e:
         error_msg = f"Error de permisos al leer '{ruta}': {e}"
