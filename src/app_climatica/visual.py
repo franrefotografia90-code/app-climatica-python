@@ -85,6 +85,32 @@ def mostrar_registro(registro: dict) -> None:
     console.print(Panel(tabla, border_style="green"))
 
 
+def mostrar_registros(registros: list[dict]) -> None:
+    """Presenta varios registros climáticos en una tabla de Rich."""
+    tabla = Table(
+        title="[bold bright_cyan]REGISTROS DE ZONA[/bold bright_cyan]",
+        header_style="bold bright_cyan",
+    )
+    tabla.add_column("Fecha", style="white")
+    tabla.add_column("Zona", style="cyan")
+    tabla.add_column("Temperatura", justify="right")
+    tabla.add_column("Humedad", justify="right")
+    tabla.add_column("Viento", justify="right")
+    tabla.add_column("Lluvia", justify="right")
+
+    for registro in registros:
+        tabla.add_row(
+            str(registro.get("fecha", "—")),
+            str(registro.get("zona", "—")),
+            f'{registro.get("temperatura", "—")} °C',
+            f'{registro.get("humedad", "—")} %',
+            f'{registro.get("viento", "—")} km/h',
+            f'{registro.get("lluvia", "—")} mm',
+        )
+
+    console.print(Panel(tabla, border_style="bright_cyan"))
+
+
 def separador() -> None:
     """Añade separación visual entre secciones."""
     console.print()
