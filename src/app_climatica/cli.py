@@ -9,6 +9,7 @@ from .almacenamiento import (
     existe_registro,
     guardar_registros,
 )
+from .consultas import filtrar_por_zona
 from .validaciones import validar_fecha, validar_zona, validar_registro
 from . import visual
 
@@ -142,10 +143,44 @@ def registrar_datos(ruta=None):
 
 
 def consultar_por_zona():
-    """Punto de entrada del flujo de consulta (se completará en Sprint 2)."""
+    """Consulta y muestra los registros asociados a una zona indicada.
+
+    La operación es exclusivamente de lectura: carga los datos, filtra los
+    resultados y no modifica ni persiste el archivo JSON.
+
+    Returns:
+        list[dict] | None: Registros encontrados, una lista vacía si no hay
+        coincidencias o None si se produce un error de almacenamiento.
+    """
+    while True:
+        zona = visual.solicitar_texto("Introduce la zona que deseas consultar:")
+        valida, mensaje = validar_zona(zona)
+        if valida:
+            break
+        visual.mensaje_error(mensaje)
+
+    try:
+        registros = cargar_registros(RUTA_REGISTROS)
+    except AlmacenamientoError as error:
+        visual.mensaje_error(
+            f"No se pudieron consultar los registros: {error}"
+        )
+        return None
+
+    resultados = filtrar_por_zona(registros, zona)
+
+    if not resultados:
+        visual.mensaje_info(
+            f"No se encontraron registros para la zona '{zona.strip()}'."
+        )
+        return []
+
     visual.mensaje_info(
-        "Consulta por zona seleccionada. Esta funcionalidad se incorporará en el Sprint 2."
+        f"Consulta por zona seleccionada: {zona.strip()}. "
+        f"Se encontraron {len(resultados)} registro(s)."
     )
+    visual.mostrar_registros(resultados)
+    return resultados
 
 
 def ejecutar_opcion(opcion):
