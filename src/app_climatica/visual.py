@@ -7,7 +7,6 @@ validaciones ni operaciones de almacenamiento.
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-from rich.text import Text
 
 console = Console()
 
@@ -32,22 +31,23 @@ def mostrar_menu() -> None:
         box=None,
         padding=(0, 1),
     )
-    tabla.add_column("Opción", style="bold bright_cyan", width=8)
     tabla.add_column("Acción", style="white")
-    tabla.add_row(" [1] ", "Registrar datos climáticos")
-    tabla.add_row(" [2] ", "Consultar registros por zona")
-    tabla.add_row(" [3] ", "[bold red]Salir[/bold red]")
+    tabla.add_row("[bold bright_cyan]1.[/bold bright_cyan] Registrar datos climáticos")
+    tabla.add_row("[bold bright_cyan]2.[/bold bright_cyan] Consultar registros por zona")
+    tabla.add_row("[bold bright_cyan]3.[/bold bright_cyan] [bold red]Salir[/bold red]")
     console.print(Panel(tabla, border_style="blue"))
 
 
 def solicitar_opcion() -> str:
     """Solicita una opción de menú con un prompt visual."""
-    return console.input("[bold bright_cyan]➜ Selecciona una opción:[/bold bright_cyan] ").strip()
+    console.print("[bold bright_cyan]➜ Selecciona una opción:[/bold bright_cyan]", end=" ")
+    return input("").strip()
 
 
 def solicitar_texto(prompt: str) -> str:
     """Solicita texto al usuario usando el prompt común."""
-    return console.input(f"[bold cyan]{prompt}[/bold cyan] ").strip()
+    console.print(f"[bold cyan]{prompt}[/bold cyan]", end=" ")
+    return input("").strip()
 
 
 def solicitar_numero(prompt: str) -> str:
