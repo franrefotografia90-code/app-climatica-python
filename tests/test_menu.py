@@ -36,7 +36,7 @@ def test_opciones_de_registro_y_consulta_muestran_su_flujo(
 ):
     monkeypatch.setattr(main, "RUTA_REGISTROS", tmp_path / "registros.json")
     respuestas = iter(
-        ["1", *_respuestas_registro(), "2", "3"]
+        ["1", *_respuestas_registro(), "2", "Centro", "3"]
     )
     monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
 
