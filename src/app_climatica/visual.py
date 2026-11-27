@@ -52,7 +52,8 @@ def solicitar_texto(prompt: str) -> str:
 
 def solicitar_numero(prompt: str) -> str:
     """Solicita una medición usando el prompt común."""
-    return console.input(f"[bold cyan]{prompt}[/bold cyan] ").strip()
+    console.print(f"[bold cyan]{prompt}[/bold cyan]", end=" ")
+    return input("").strip()
 
 
 def mensaje_exito(mensaje: str) -> None:
