@@ -1,0 +1,89 @@
+"""Componentes de presentación de la aplicación climática.
+
+Este módulo solo se ocupa de la salida visual. No contiene lógica de negocio,
+validaciones ni operaciones de almacenamiento.
+"""
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
+from rich.text import Text
+
+console = Console()
+
+
+def mostrar_cabecera() -> None:
+    """Muestra la cabecera principal de la aplicación."""
+    console.print(
+        Panel(
+            "[bold bright_cyan]☁ ESTACIÓN CLIMÁTICA URBANA[/bold bright_cyan]\n"
+            "[white]Sistema de registro y seguimiento meteorológico[/white]",
+            border_style="bright_cyan",
+            padding=(1, 3),
+        )
+    )
+
+
+def mostrar_menu() -> None:
+    """Muestra el menú principal con el estilo común del proyecto."""
+    tabla = Table(
+        title="[bold bright_cyan]PANEL DE CONTROL[/bold bright_cyan]",
+        show_header=False,
+        box=None,
+        padding=(0, 1),
+    )
+    tabla.add_column("Opción", style="bold bright_cyan", width=8)
+    tabla.add_column("Acción", style="white")
+    tabla.add_row(" [1] ", "Registrar datos climáticos")
+    tabla.add_row(" [2] ", "Consultar registros por zona")
+    tabla.add_row(" [3] ", "[bold red]Salir[/bold red]")
+    console.print(Panel(tabla, border_style="blue"))
+
+
+def solicitar_opcion() -> str:
+    """Solicita una opción de menú con un prompt visual."""
+    return console.input("[bold bright_cyan]➜ Selecciona una opción:[/bold bright_cyan] ").strip()
+
+
+def solicitar_texto(prompt: str) -> str:
+    """Solicita texto al usuario usando el prompt común."""
+    return console.input(f"[bold cyan]{prompt}[/bold cyan] ").strip()
+
+
+def solicitar_numero(prompt: str) -> str:
+    """Solicita una medición usando el prompt común."""
+    return console.input(f"[bold cyan]{prompt}[/bold cyan] ").strip()
+
+
+def mensaje_exito(mensaje: str) -> None:
+    """Muestra una confirmación."""
+    console.print(f"[bold green]✓ {mensaje}[/bold green]")
+
+
+def mensaje_error(mensaje: str) -> None:
+    """Muestra un error o validación fallida."""
+    console.print(f"[bold red]✗ {mensaje}[/bold red]")
+
+
+def mensaje_info(mensaje: str) -> None:
+    """Muestra información neutral."""
+    console.print(f"[bright_cyan]ℹ {mensaje}[/bright_cyan]")
+
+
+def mostrar_registro(registro: dict) -> None:
+    """Presenta un registro validado en formato de tabla."""
+    tabla = Table(title="[bold bright_cyan]REGISTRO CLIMÁTICO[/bold bright_cyan]")
+    tabla.add_column("Variable", style="cyan")
+    tabla.add_column("Valor", style="bold white")
+    tabla.add_row("Fecha", str(registro["fecha"]))
+    tabla.add_row("Zona", str(registro["zona"]))
+    tabla.add_row("Temperatura", f'{registro["temperatura"]} °C')
+    tabla.add_row("Humedad", f'{registro["humedad"]} %')
+    tabla.add_row("Viento", f'{registro["viento"]} km/h')
+    tabla.add_row("Lluvia", f'{registro["lluvia"]} mm')
+    console.print(Panel(tabla, border_style="green"))
+
+
+def separador() -> None:
+    """Añade separación visual entre secciones."""
+    console.print()
