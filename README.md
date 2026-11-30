@@ -94,7 +94,9 @@ Si el archivo no existe, el primer registro crea el almacenamiento. Si el JSON
 existente está corrupto o tiene una estructura incorrecta, la aplicación
 muestra un error y no lo sustituye por una lista vacía.
 
-La consulta por zona y las alertas se incorporarán en las siguientes tareas.
+La consulta por zona está disponible en la opción 2 del menú. Al guardar un
+registro, la aplicación muestra las alertas activadas por calor, viento o
+lluvia intensa; si no se supera ningún umbral, informa que no hay alertas.
 
 ## Ejecutar pruebas
 

@@ -9,6 +9,7 @@ from .almacenamiento import (
     existe_registro,
     guardar_registros,
 )
+from .alertas import calcular_alertas
 from .consultas import filtrar_por_zona
 from .validaciones import validar_fecha, validar_zona, validar_registro
 from . import visual
@@ -139,6 +140,7 @@ def registrar_datos(ruta=None):
 
     visual.mensaje_exito("Registro guardado correctamente.")
     visual.mostrar_registro(registro)
+    visual.mostrar_alertas(calcular_alertas(registro))
     return registro
 
 

@@ -42,9 +42,8 @@ Las alertas meteorológicas usan umbrales independientes de esos límites:
 | Viento fuerte | Viento igual o superior a 80 km/h |
 | Lluvia intensa | Acumulación diaria igual o superior a 20 mm |
 
-La función `calcular_alertas` devuelve las alertas activas de viento y lluvia.
-Por tanto, una lluvia de 20 mm activa la alerta aunque no se supere el umbral
-de viento; una lluvia inferior a 20 mm no la activa.
+La función `calcular_alertas` devuelve todas las alertas activas de calor,
+viento y lluvia. Una medición puede activar más de una alerta a la vez.
 
 ## Interfaces
 
