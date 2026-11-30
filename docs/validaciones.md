@@ -34,6 +34,18 @@ correspondiente.
 Los valores fuera de los rangos de validación se rechazan, aunque sean
 numéricos, de acuerdo con los requisitos del proyecto.
 
+Las alertas meteorológicas usan umbrales independientes de esos límites:
+
+| Alerta | Condición |
+|---|---|
+| Calor | Temperatura superior a 40 °C |
+| Viento fuerte | Viento igual o superior a 80 km/h |
+| Lluvia intensa | Acumulación diaria igual o superior a 20 mm |
+
+La función `calcular_alertas` devuelve las alertas activas de viento y lluvia.
+Por tanto, una lluvia de 20 mm activa la alerta aunque no se supere el umbral
+de viento; una lluvia inferior a 20 mm no la activa.
+
 ## Interfaces
 
 - `validar_fecha(fecha: str) -> tuple[bool, str]`
