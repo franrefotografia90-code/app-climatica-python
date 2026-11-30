@@ -111,6 +111,23 @@ def mostrar_registros(registros: list[dict]) -> None:
     console.print(Panel(tabla, border_style="bright_cyan"))
 
 
+def mostrar_alertas(alertas: list[str]) -> None:
+    """Muestra las alertas del registro recién guardado."""
+    if not alertas:
+        mensaje_info("No se detectaron alertas meteorológicas.")
+        return
+
+    tabla = Table(
+        title="[bold red]ALERTAS METEOROLÓGICAS[/bold red]",
+        show_header=False,
+        box=None,
+    )
+    tabla.add_column("Alerta", style="bold red")
+    for alerta in alertas:
+        tabla.add_row(alerta)
+    console.print(Panel(tabla, border_style="red"))
+
+
 def separador() -> None:
     """Añade separación visual entre secciones."""
     console.print()

@@ -1,6 +1,7 @@
 """Pruebas del menú y de la integración con el almacenamiento JSON."""
 
 import json
+import pytest
 
 from app_climatica import cli as main
 
@@ -49,6 +50,36 @@ def test_opciones_de_registro_y_consulta_muestran_su_flujo(
     assert "Consulta por zona seleccionada" in salida
     assert len(datos) == 1
     assert datos[0]["zona"] == "Centro"
+    assert "No se detectaron alertas meteorológicas" in salida
+
+
+@pytest.mark.parametrize(
+    ("temperatura", "viento", "lluvia", "mensaje_alerta"),
+    [
+        (40.1, 15, 0, "ALERTA DE CALOR"),
+        (20, 80, 0, "ALERTA DE VIENTO"),
+        (20, 15, 20, "ALERTA DE LLUVIA"),
+    ],
+)
+def test_registro_muestra_alerta_de_riesgo_en_el_menu(
+    monkeypatch, capsys, tmp_path, temperatura, viento, lluvia, mensaje_alerta
+):
+    monkeypatch.setattr(main, "RUTA_REGISTROS", tmp_path / "registros.json")
+    respuestas = iter(
+        [
+            "1", "2026-11-30", "Centro", str(temperatura), "50",
+            str(viento), str(lluvia), "3",
+        ]
+    )
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+
+    main.main()
+
+    salida = capsys.readouterr().out
+    datos = json.loads((tmp_path / "registros.json").read_text(encoding="utf-8"))
+    assert len(datos) == 1
+    assert mensaje_alerta in salida
+    assert "ALERTAS METEOROLÓGICAS" in salida
 
 
 def test_solicitar_registro_reintenta_campos_vacios_y_mediciones_invalidas(
