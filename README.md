@@ -1,123 +1,217 @@
-# App climática Python
+<div align="center">
 
-Proyecto grupal del **Proyecto I — AI 4 Inclusion**.
+![App Climática Python — Estación Climática Urbana](docs/assets/hero-estacion-climatica.svg)
 
-Aplicación de consola en Python para registrar, validar y consultar datos climáticos urbanos.
+<br/>
 
-## Objetivo del MVP
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-06b6d4?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![Rich 15.0.0](https://img.shields.io/badge/UI-Rich%2015.0.0-38bdf8?style=for-the-badge&logo=windowsterminal&logoColor=white)](src/app_climatica/visual.py)
+[![Pytest](https://img.shields.io/badge/Tests-Pytest-10b981?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
+[![GitHub Actions CI](https://img.shields.io/badge/CI-GitHub%20Actions-9333ea?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![AI 4 Inclusion](https://img.shields.io/badge/Proyecto%20I-AI%204%20Inclusion-f59e0b?style=for-the-badge)](docs/definition_of_done.md)
 
-La aplicación permitirá registrar observaciones climáticas con fecha, zona geográfica, temperatura (°C), humedad (%), viento (km/h) y lluvia (mm). También deberá consultar registros por zona y generar alertas de calor, viento y lluvia.
+<br/>
 
-## Estructura del proyecto
+### Navegación rápida del repositorio
+
+[![Explorar código](https://img.shields.io/badge/📂_Código_Fuente-src/app__climatica-0c162d?style=flat-square&labelColor=06b6d4)](src/app_climatica/)
+[![Demo en consola](https://img.shields.io/badge/🎬_Demo_CLI-ver_animación-0c162d?style=flat-square&labelColor=9333ea)](#-demo-en-consola)
+[![Interfaz CLI](https://img.shields.io/badge/🖥️_Menú_CLI-cli.py-0c162d?style=flat-square&labelColor=38bdf8)](src/app_climatica/cli.py)
+[![Validaciones](https://img.shields.io/badge/🛡️_Validaciones-validaciones.py-0c162d?style=flat-square&labelColor=10b981)](src/app_climatica/validaciones.py)
+[![Alertas](https://img.shields.io/badge/🚨_Alertas-alertas.py-0c162d?style=flat-square&labelColor=e11d48)](src/app_climatica/alertas.py)
+[![Consultas](https://img.shields.io/badge/🔎_Consultas-consultas.py-0c162d?style=flat-square&labelColor=06b6d4)](src/app_climatica/consultas.py)
+[![Almacenamiento](https://img.shields.io/badge/💾_JSON_Seguro-almacenamiento.py-0c162d?style=flat-square&labelColor=10b981)](src/app_climatica/almacenamiento.py)
+<br/>
+[![Suite Tests](https://img.shields.io/badge/🧪_Tests-tests/-0c162d?style=flat-square&labelColor=10b981)](tests/)
+[![Contratos Docs](https://img.shields.io/badge/📘_Contratos-docs/-0c162d?style=flat-square&labelColor=9333ea)](docs/contrato_interfaces.md)
+[![Dailies](https://img.shields.io/badge/🗓️_Dailies-dailies.md-0c162d?style=flat-square&labelColor=f59e0b)](dailies.md)
+[![Retrospectivas](https://img.shields.io/badge/🔄_Retrospectivas-retrospectivas.md-0c162d?style=flat-square&labelColor=f59e0b)](retrospectivas.md)
+
+</div>
+
+---
+
+## ⛅ Descripción del proyecto
+
+**App Climática Python** es una aplicación interactiva de consola desarrollada en equipo para el **Proyecto I — AI 4 Inclusion**. Permite capturar, validar, almacenar y consultar observaciones meteorológicas urbanas desde una interfaz visual con **Rich**, detectando automáticamente duplicados y activando alertas por calor extremo, viento fuerte y lluvia intensa.
+
+<div align="center">
+
+![Panel Rich CLI y Motor de Alertas](docs/assets/panel-alertas-climaticas.svg)
+
+</div>
+
+---
+
+## 🎬 Demo en consola
+
+Simulación paso a paso de una sesión real ejecutando `python -m app_climatica`: alta de un registro válido con activación de alertas, consulta filtrada por zona y salida limpia.
+
+<div align="center">
+
+![Demo interactiva en consola de App Climática Python](docs/assets/demo-consola.gif)
+
+<sub>Flujo mostrado: inicio CLI → opción 1 (registro + validación + alertas) → opción 2 (consulta por zona) → opción 3 (salida).</sub>
+
+</div>
+
+---
+
+## 🔀 Flujo de la aplicación
+
+Diagrama sencillo del recorrido que sigue cada medición desde la consola hasta el almacenamiento y las alertas:
+
+```mermaid
+flowchart LR
+    A["🚀 Inicio<br/>main.py / -m app_climatica"] --> B["🖥️ Menú CLI<br/>cli.py + visual.py"]
+    B -->|Opción 1: Registrar| C["🛡️ Validación<br/>validaciones.py"]
+    C --> D["💾 Persistencia JSON<br/>almacenamiento.py"]
+    D --> E["📦 Histórico<br/>data/registros.json"]
+    D --> F["🚨 Motor de Alertas<br/>alertas.py"]
+    B -->|Opción 2: Consultar| G["🔎 Filtro por Zona<br/>consultas.py"]
+    E --> G
+    B -.-> H["📝 Trazabilidad<br/>logging_config.py → logs/app.log"]
+```
+
+---
+
+## 🗺️ Arquitectura y mapa del proyecto
+
+En lugar de un árbol plano, aquí tienes el mapa navegable por capas con acceso directo a cada archivo del código:
+
+| Capa | Módulo / Ruta | Responsabilidad principal |
+| :--- | :--- | :--- |
+| 🚀 **Entrada** | [`main.py`](main.py) · [`__main__.py`](src/app_climatica/__main__.py) | Lanzador compatible (`python main.py` y `python -m app_climatica`). |
+| 🖥️ **Interfaz & Flujo** | [`src/app_climatica/cli.py`](src/app_climatica/cli.py) | Coordina el menú (`1. Registrar`, `2. Consultar`, `3. Salir`) y los flujos de usuario. |
+| 🎨 **Presentación** | [`src/app_climatica/visual.py`](src/app_climatica/visual.py) | Paneles, tablas, prompts y mensajes de estado renderizados con **Rich**. |
+| 🛡️ **Validación** | [`src/app_climatica/validaciones.py`](src/app_climatica/validaciones.py) | Verifica fechas reales (`AAAA-MM-DD`), zona no vacía y rangos climáticos válidos. |
+| 💾 **Persistencia** | [`src/app_climatica/almacenamiento.py`](src/app_climatica/almacenamiento.py) | Carga/guarda [`data/registros.json`](data/registros.json), evita duplicados y protege ante JSON corruptos. |
+| 🔎 **Consultas** | [`src/app_climatica/consultas.py`](src/app_climatica/consultas.py) | Filtra registros por zona ignorando mayúsculas/minúsculas y espacios exteriores. |
+| 🚨 **Alertas** | [`src/app_climatica/alertas.py`](src/app_climatica/alertas.py) | Evalúa umbrales de calor, viento fuerte y lluvia intensa sobre registros válidos. |
+| 📝 **Logging** | [`src/app_climatica/logging_config.py`](src/app_climatica/logging_config.py) | Registra eventos y errores en `logs/app.log` y en la salida de consola. |
+| 🧪 **Pruebas & CI** | [`tests/`](tests/) · [`ci.yml`](.github/workflows/ci.yml) | Suite automatizada con `pytest` ejecutada en GitHub Actions (Python `3.10` y `3.12`). |
+| 📘 **Documentación** | [`docs/`](docs/) · [`dailies.md`](dailies.md) · [`retrospectivas.md`](retrospectivas.md) | Contratos de interfaces, reglas de validación, Definition of Done y seguimiento Scrum. |
+
+<details>
+<summary><strong>📂 Ver vista compacta de directorios</strong></summary>
 
 ```text
 app-climatica-python/
-├── src/
-│   └── app_climatica/         # Código del paquete instalable
-│       ├── __init__.py
-│       ├── __main__.py
-│       ├── cli.py             # Menú y coordinación de flujos
-│       ├── validaciones.py    # Reglas de validación
-│       ├── almacenamiento.py  # Persistencia JSON
-│       ├── consultas.py       # Consultas
-│       └── alertas.py         # Alertas
-├── main.py                    # Lanzador compatible
-├── data/
-│   └── registros.json
-├── tests/                     # Pruebas organizadas por módulo
-├── docs/                      # Contratos y documentación
-├── requirements.txt
-├── .gitignore
-├── dailies.md
-└── retrospectivas.md
+├─ 🚀 main.py                        # Lanzador raíz compatible
+├─ ⚙️ pyproject.toml                 # Configuración de paquete y pytest
+├─ 📦 requirements.txt               # pytest + rich==15.0.0
+├─ 🔁 .github/workflows/ci.yml       # Integración continua (Python 3.10 y 3.12)
+├─ 📁 src/app_climatica/             # Código fuente del paquete
+│   ├─ __init__.py · __main__.py
+│   ├─ cli.py · visual.py            # Flujo principal e interfaz Rich
+│   ├─ validaciones.py               # Reglas de fecha, zona y mediciones
+│   ├─ almacenamiento.py             # Persistencia segura en JSON
+│   ├─ consultas.py · alertas.py     # Búsqueda por zona y motor de alertas
+│   └─ logging_config.py             # Logging a logs/app.log
+├─ 💾 data/                          # Histórico (registros.json) y esquema
+├─ 🧪 tests/                         # Pruebas unitarias y de integración
+└─ 📘 docs/                          # Contratos, DoD, validaciones y assets SVG
 ```
 
-Los módulos están agrupados en el paquete `app_climatica` y mantienen
-responsabilidades separadas. `main.py` en la raíz conserva el comando de
-inicio existente; el paquete también se puede ejecutar directamente.
+</details>
 
-La interfaz de consola coordina los flujos y usa los módulos de validación y
-almacenamiento. Las reglas de esos módulos se pueden probar sin iniciar el
-menú. Las pruebas siguen agrupadas por área dentro de `tests/`.
+---
 
-## Preparar el entorno
+## 🛡️ Reglas de validación y 🚨 Umbrales de alertas
 
-Requiere Python 3.10 o superior.
+| Variable | Rango válido ([`validaciones.py`](src/app_climatica/validaciones.py)) | Umbral de alerta ([`alertas.py`](src/app_climatica/alertas.py)) |
+| :--- | :--- | :--- |
+| **Fecha** | Formato exacto `AAAA-MM-DD` y fecha real de calendario | — |
+| **Zona** | Cadena de texto no vacía (normalizada al comparar duplicados) | — |
+| **Temperatura** | `-20` a `50 °C` | **Alerta de calor:** `> 40 °C` |
+| **Humedad** | `0` a `100 %` | — |
+| **Viento** | `0` a `150 km/h` | **Alerta de viento:** `>= 80 km/h` |
+| **Lluvia** | `>= 0 mm` | **Alerta de lluvia:** `>= 20 mm` diarios |
 
-1. Clonar el repositorio:
+> [!NOTE]
+> Los umbrales de alertas son reglas internas del proyecto educativo y no sustituyen protocolos meteorológicos oficiales.
 
-   ```bash
-   git clone https://github.com/franrefotografia90-code/app-climatica-python.git
-   cd app-climatica-python
-   ```
+---
 
-2. Crear y activar el entorno de Python que usarás para el proyecto:
+## 🚀 Instalación y puesta en marcha
 
-   **Windows (PowerShell):**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+Requiere **Python 3.10 o superior**.
 
-   **macOS / Linux:**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+### 1. Clonar el repositorio
 
-3. Instalar el paquete en modo editable y las dependencias de desarrollo:
+```bash
+git clone https://github.com/franrefotografia90-code/app-climatica-python.git
+cd app-climatica-python
+```
 
-   ```bash
-   python -m pip install -e .
-   python -m pip install -r requirements.txt
-   ```
+### 2. Crear y activar el entorno virtual
 
-## Ejecutar
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Instalar el paquete y dependencias
+
+```bash
+python -m pip install -e .
+python -m pip install -r requirements.txt
+```
+
+---
+
+## 🖥️ Uso de la aplicación
+
+Puedes iniciar la estación climática de cualquiera de estas dos formas:
 
 ```bash
 python main.py
 ```
 
-También puedes iniciar la aplicación como paquete:
-
 ```bash
 python -m app_climatica
 ```
 
-El menú permite capturar y validar registros climáticos y guardarlos en
-`data/registros.json`. Antes de guardar, la aplicación carga los datos
-existentes y evita duplicados por la combinación de fecha y zona (ignorando
-mayúsculas/minúsculas y espacios exteriores en la zona). Los registros previos
-se conservan.
+- **Opción `1` · Registrar datos climáticos:** solicita los 6 campos, valida rangos y formato, impide duplicados por combinación de fecha + zona, guarda en [`data/registros.json`](data/registros.json) sin borrar el histórico y muestra la ficha junto con las alertas activadas.
+- **Opción `2` · Consultar registros por zona:** filtra el histórico por zona (sin distinguir mayúsculas ni espacios sobrantes) y presenta los resultados en tabla Rich.
+- **Opción `3` · Salir:** cierra la sesión de forma limpia.
 
-Si el archivo no existe, el primer registro crea el almacenamiento. Si el JSON
-existente está corrupto o tiene una estructura incorrecta, la aplicación
-muestra un error y no lo sustituye por una lista vacía.
+> [!TIP]
+> Si [`data/registros.json`](data/registros.json) no existe, se crea automáticamente con el primer registro. Si está corrupto o mal estructurado, la app muestra el error, lo registra en `logs/app.log` y **nunca** sobrescribe tus datos con una lista vacía.
 
-La consulta por zona está disponible en la opción 2 del menú. Al guardar un
-registro, la aplicación muestra las alertas activadas por calor, viento o
-lluvia intensa; si no se supera ningún umbral, informa que no hay alertas.
+---
 
-## Ejecutar pruebas
+## 🧪 Pruebas automatizadas e Integración Continua
 
-Para ejecutar la suite automatizada:
+Ejecuta toda la suite con:
 
 ```bash
 python -m pytest -v
 ```
 
-Las pruebas de integración utilizan archivos temporales; no modifican
-`data/registros.json`.
+- Las pruebas en [`tests/`](tests/) cubren validaciones de fechas/zonas/mediciones, almacenamiento seguro, detección de duplicados, consultas por zona, cálculo de alertas y flujos de menú.
+- Las pruebas de integración usan rutas temporales y **no modifican** [`data/registros.json`](data/registros.json).
+- Cada `push` y `pull_request` hacia `main` ejecuta automáticamente el flujo [`ci.yml`](.github/workflows/ci.yml) en Python `3.10` y `3.12`.
 
-## Trabajo en equipo
+---
 
-- Trabajar mediante ramas y Pull Requests hacia `main`.
-- Revisar los cambios antes de fusionarlos.
-- Mantener las tareas y bloqueos actualizados en el tablero.
-- Registrar las reuniones en [dailies.md](dailies.md) y las retrospectivas en [retrospectivas.md](retrospectivas.md).
-- No subir entornos virtuales, archivos temporales ni credenciales.
+## 🤝 Trabajo en equipo y documentación
 
-## Estado
+- Trabajar mediante ramas y Pull Requests revisados hacia `main`.
+- Consultar los acuerdos técnicos en [`docs/contrato_interfaces.md`](docs/contrato_interfaces.md), [`docs/validaciones.md`](docs/validaciones.md) y [`docs/definition_of_done.md`](docs/definition_of_done.md).
+- Registrar el seguimiento en [`dailies.md`](dailies.md) y [`retrospectivas.md`](retrospectivas.md).
+- No subir entornos virtuales (`.venv`), logs locales ni credenciales.
 
-La estructura del paquete conserva el lanzador existente y permite añadir
-funcionalidades manteniendo sus responsabilidades separadas.
+### 👥 Contributors `4`
+
+| <a href="https://github.com/franrefotografia90-code"><img src="https://github.com/franrefotografia90-code.png?size=96" width="56" alt="franrefotografia90-code"/><br/><sub><b>franrefotografia90-code</b></sub></a> | <a href="https://github.com/vio-jpg"><img src="https://github.com/vio-jpg.png?size=96" width="56" alt="vio-jpg"/><br/><sub><b>vio-jpg</b></sub></a> | <a href="https://github.com/SebastianGironArcila"><img src="https://github.com/SebastianGironArcila.png?size=96" width="56" alt="SebastianGironArcila"/><br/><sub><b>SebastianGironArcila</b></sub></a> | <a href="https://github.com/K4L189"><img src="https://github.com/K4L189.png?size=96" width="56" alt="K4L189"/><br/><sub><b>K4L189 · K4L1</b></sub></a> |
+| :---: | :---: | :---: | :---: |
+
+
