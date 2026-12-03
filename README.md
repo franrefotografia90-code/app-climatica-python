@@ -86,7 +86,8 @@ En lugar de un árbol plano, aquí tienes el mapa navegable por capas con acceso
 | 🎨 **Presentación** | [`src/app_climatica/visual.py`](src/app_climatica/visual.py) | Paneles, tablas, prompts, gráficos compactos y mensajes con **Rich**. |
 | 🛡️ **Validación** | [`src/app_climatica/validaciones.py`](src/app_climatica/validaciones.py) | Verifica fechas reales (`AAAA-MM-DD`), zona no vacía y rangos climáticos válidos. |
 | 💾 **Persistencia** | [`src/app_climatica/almacenamiento.py`](src/app_climatica/almacenamiento.py) | Carga/guarda [`data/registros.json`](data/registros.json), evita duplicados y protege ante JSON corruptos. |
-| 🔎 **Consultas** | [`src/app_climatica/consultas.py`](src/app_climatica/consultas.py) | Filtra registros por zona ignorando mayúsculas/minúsculas y espacios exteriores. |\n| 📊 **Estadísticas** | [`src/app_climatica/estadisticas.py`](src/app_climatica/estadisticas.py) · [`src/app_climatica/graficos.py`](src/app_climatica/graficos.py) | Calcula indicadores de los últimos 30 días y prepara gráficos cronológicos en terminal. |
+| 🔎 **Consultas** | [`src/app_climatica/consultas.py`](src/app_climatica/consultas.py) | Filtra registros por zona ignorando mayúsculas/minúsculas y espacios exteriores. |
+| 📊 **Estadísticas** | [`src/app_climatica/estadisticas.py`](src/app_climatica/estadisticas.py) · [`src/app_climatica/graficos.py`](src/app_climatica/graficos.py) | Calcula indicadores de los últimos 30 días y prepara gráficos cronológicos en terminal. |
 | 🚨 **Alertas** | [`src/app_climatica/alertas.py`](src/app_climatica/alertas.py) | Evalúa umbrales de calor, viento fuerte y lluvia intensa sobre registros válidos. |
 | 📝 **Logging** | [`src/app_climatica/logging_config.py`](src/app_climatica/logging_config.py) | Registra eventos y errores en `logs/app.log` y en la salida de consola. |
 | 🧪 **Pruebas & CI** | [`tests/`](tests/) · [`ci.yml`](.github/workflows/ci.yml) | Suite automatizada con `pytest` ejecutada en GitHub Actions (Python `3.10` y `3.12`). |
@@ -106,7 +107,8 @@ app-climatica-python/
 │   ├─ cli.py · visual.py            # Flujo principal e interfaz Rich
 │   ├─ validaciones.py               # Reglas de fecha, zona y mediciones
 │   ├─ almacenamiento.py             # Persistencia segura en JSON
-│   ├─ consultas.py · alertas.py     # Búsqueda por zona y motor de alertas\n│   ├─ estadisticas.py · graficos.py # Informe estadístico y gráficos de terminal
+│   ├─ consultas.py · alertas.py     # Búsqueda por zona y motor de alertas
+│   ├─ estadisticas.py · graficos.py # Informe estadístico y gráficos de terminal
 │   └─ logging_config.py             # Logging a logs/app.log
 ├─ 💾 data/                          # Histórico (registros.json) y esquema
 ├─ 🧪 tests/                         # Pruebas unitarias y de integración
@@ -182,7 +184,8 @@ python -m app_climatica
 - **Opción `1` · Registrar datos climáticos:** solicita los 6 campos, valida rangos y formato, impide duplicados por combinación de fecha + zona, guarda en [`data/registros.json`](data/registros.json) sin borrar el histórico y muestra la ficha junto con las alertas activadas.
 - **Opción `2` · Consultar registros por zona:** filtra el histórico por zona (sin distinguir mayúsculas ni espacios sobrantes) y presenta los resultados en tabla Rich.
 - **Opción `3` · Consultar emergencias activas:** muestra, para hoy y el día natural anterior, los registros que activan una o varias alertas existentes. La consulta es de solo lectura y no sustituye los avisos oficiales.
-- **Opción `4` · Informe estadístico y gráficos por zona:** solicita una zona y muestra cuatro gráficos de evolución (temperatura, humedad, viento y precipitaciones) junto con un informe estadístico de los últimos 30 días naturales. Los gráficos usan sparklines Unicode y Rich, sin dependencias nuevas. Solo utiliza observaciones existentes, no completa días sin datos y no modifica el JSON.\n- **Opción `5` · Salir:** cierra la sesión de forma limpia.
+- **Opción `4` · Informe estadístico y gráficos por zona:** solicita una zona y muestra cuatro gráficos de evolución (temperatura, humedad, viento y precipitaciones) junto con un informe estadístico de los últimos 30 días naturales. Los gráficos usan sparklines Unicode y Rich, sin dependencias nuevas. Solo utiliza observaciones existentes, no completa días sin datos y no modifica el JSON.
+- **Opción `5` · Salir:** cierra la sesión de forma limpia.
 
 > [!TIP]
 > Si [`data/registros.json`](data/registros.json) no existe, se crea automáticamente con el primer registro. Si está corrupto o mal estructurado, la app muestra el error, lo registra en `logs/app.log` y **nunca** sobrescribe tus datos con una lista vacía.
