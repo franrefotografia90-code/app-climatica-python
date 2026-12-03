@@ -1,82 +1,106 @@
 [
-  {
-    "fecha": "2026-11-28",
-    "zona": "Centro",
-    "temperatura": 18.5,
-    "humedad": 62,
-    "viento": 12,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-11-29",
-    "zona": "Centro",
-    "temperatura": 22,
-    "humedad": 58,
-    "viento": 15,
-    "lluvia": 1.2
-  },
-  {
-    "fecha": "2026-11-29",
-    "zona": "Retiro",
-    "temperatura": 24.6,
-    "humedad": 51,
-    "viento": 22,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Carabanchel",
-    "temperatura": 40.5,
-    "humedad": 35,
-    "viento": 25,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Usera",
-    "temperatura": 26,
-    "humedad": 61,
-    "viento": 80,
-    "lluvia": 2
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Vallecas",
-    "temperatura": 19,
-    "humedad": 88,
-    "viento": 32,
-    "lluvia": 20
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Moncloa",
-    "temperatura": 41.5,
-    "humedad": 42,
-    "viento": 85,
-    "lluvia": 25
-  },
-  {
-    "fecha": "2026-12-01",
-    "zona": "Chamartín",
-    "temperatura": 40,
-    "humedad": 50,
-    "viento": 79.9,
-    "lluvia": 19.9
-  },
-  {
-    "fecha": "2026-12-01",
-    "zona": "Centro",
-    "temperatura": 12,
-    "humedad": 73,
-    "viento": 8,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-12-01",
-    "zona": "Retiro",
-    "temperatura": 32,
-    "humedad": 45,
-    "viento": 18,
-    "lluvia": 4
-  }
+    {
+        "fecha": "2026-11-28",
+        "zona": "Centro",
+        "temperatura": 18.5,
+        "humedad": 62,
+        "viento": 12,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-11-29",
+        "zona": "Centro",
+        "temperatura": 22,
+        "humedad": 58,
+        "viento": 15,
+        "lluvia": 1.2
+    },
+    {
+        "fecha": "2026-11-29",
+        "zona": "Retiro",
+        "temperatura": 24.6,
+        "humedad": 51,
+        "viento": 22,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Carabanchel",
+        "temperatura": 40.5,
+        "humedad": 35,
+        "viento": 25,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Usera",
+        "temperatura": 26,
+        "humedad": 61,
+        "viento": 80,
+        "lluvia": 2
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Vallecas",
+        "temperatura": 19,
+        "humedad": 88,
+        "viento": 32,
+        "lluvia": 20
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Moncloa",
+        "temperatura": 41.5,
+        "humedad": 42,
+        "viento": 85,
+        "lluvia": 25
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Chamartín",
+        "temperatura": 40,
+        "humedad": 50,
+        "viento": 79.9,
+        "lluvia": 19.9
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Centro",
+        "temperatura": 12,
+        "humedad": 73,
+        "viento": 8,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Retiro",
+        "temperatura": 32,
+        "humedad": 45,
+        "viento": 18,
+        "lluvia": 4
+    },
+    {
+        "fecha": "2022-02-22",
+        "zona": "madrid",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2033-03-30",
+        "zona": "madrid",
+        "temperatura": 22.0,
+        "humedad": 33.0,
+        "viento": 44.0,
+        "lluvia": 55.0
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "22",
+        "temperatura": 33.0,
+        "humedad": 44.0,
+        "viento": 55.0,
+        "lluvia": 66.0
+    }
 ]
