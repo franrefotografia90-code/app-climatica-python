@@ -4,8 +4,6 @@ Los gráficos se generan con caracteres Unicode, sin dependencias adicionales.
 Cada punto representa un registro real; no se interpolan días sin observaciones.
 """
 
-from datetime import date
-
 
 _NIVELES = "▁▂▃▄▅▆▇█"
 _VARIABLES = (
