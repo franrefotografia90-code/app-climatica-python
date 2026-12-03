@@ -47,9 +47,9 @@ def test_calcula_todos_los_indicadores_y_reutiliza_alertas():
 def test_incluye_los_dos_limites_de_los_treinta_dias_y_hoy():
     registros = [
         registro("2026-11-05", temperatura=10),
-        registro("2026-11-04", temperatura=99),
-        registro("2026-12-04", temperatura=99),
-        registro("2026-12-05", temperatura=99),
+        registro("2026-11-04", temperatura=30),
+        registro("2026-12-04", temperatura=30),
+        registro("2026-12-05", temperatura=30),
     ]
 
     resumen = calcular_resumen_por_zona(
