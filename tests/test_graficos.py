@@ -54,7 +54,8 @@ def test_valores_cero_se_conservan_en_la_serie():
     graficos = preparar_graficos(registros)
 
     assert all(grafico["valores"] == [0, 0] for grafico in graficos)
-    assert all(grafico["sparkline"] for grafico in graficos)
+    assert all(grafico["minimo"] == 0 for grafico in graficos)
+    assert all(grafico["maximo"] == 0 for grafico in graficos)
 
 
 def test_graficos_vacios_devuelven_lista_vacia():
