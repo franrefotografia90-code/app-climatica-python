@@ -4,6 +4,8 @@ Este módulo contiene lógica de búsqueda independiente de la interfaz y del
 sistema de almacenamiento.
 """
 
+from datetime import date, timedelta
+
 
 def filtrar_por_zona(registros: list[dict], zona: str) -> list[dict]:
     """Devuelve los registros cuya zona coincide con la zona solicitada.
@@ -35,6 +37,32 @@ def filtrar_por_zona(registros: list[dict], zona: str) -> list[dict]:
             continue
 
         if zona_registro.strip().casefold() == zona_buscada:
+            resultados.append(registro)
+
+    return resultados
+
+
+def filtrar_por_periodo_emergencias(
+    registros: list[dict], fecha_referencia: date | None = None
+) -> list[dict]:
+    """Selecciona registros de hoy y del día natural anterior.
+
+    Las fechas se interpretan en formato ISO (AAAA-MM-DD), igual que en los
+    registros de la aplicación. La fecha de referencia predeterminada es la
+    fecha local del sistema.
+    """
+    hoy = fecha_referencia or date.today()
+    fechas_incluidas = {hoy, hoy - timedelta(days=1)}
+    resultados = []
+
+    for registro in registros:
+        if not isinstance(registro, dict):
+            continue
+        try:
+            fecha_registro = date.fromisoformat(registro.get("fecha", ""))
+        except (TypeError, ValueError):
+            continue
+        if fecha_registro in fechas_incluidas:
             resultados.append(registro)
 
     return resultados
