@@ -185,11 +185,16 @@ def mostrar_graficos(graficos: list[dict], zona: str) -> None:
             rango,
         )
         fechas = grafico["fechas"]
+        detalle = " | ".join(
+            f'{fecha}: {_formatear_numero(valor)} {grafico["unidad"]}'
+            for fecha, valor in zip(fechas, grafico["valores"])
+        )
         pie = (
             f'{len(fechas)} observación(es) · '
             f'{fechas[0]} → {fechas[-1]}'
         )
         console.print(Panel(tabla, title=grafico["titulo"], subtitle=pie))
+        console.print(f"[dim]Fecha y valor de cada punto: {detalle}[/dim]")
 
 
 def mostrar_resumen_estadistico(resumen: dict) -> None:
