@@ -34,7 +34,8 @@ def mostrar_menu() -> None:
     tabla.add_column("Acción", style="white")
     tabla.add_row("[bold bright_cyan]1.[/bold bright_cyan] Registrar datos climáticos")
     tabla.add_row("[bold bright_cyan]2.[/bold bright_cyan] Consultar registros por zona")
-    tabla.add_row("[bold bright_cyan]3.[/bold bright_cyan] [bold red]Salir[/bold red]")
+    tabla.add_row("[bold bright_cyan]3.[/bold bright_cyan] Consultar emergencias activas")
+    tabla.add_row("[bold bright_cyan]4.[/bold bright_cyan] [bold red]Salir[/bold red]")
     console.print(Panel(tabla, border_style="blue"))
 
 
@@ -125,6 +126,32 @@ def mostrar_alertas(alertas: list[str]) -> None:
     tabla.add_column("Alerta", style="bold red")
     for alerta in alertas:
         tabla.add_row(alerta)
+    console.print(Panel(tabla, border_style="red"))
+
+
+def mostrar_emergencias(emergencias: list[tuple[dict, list[str]]]) -> None:
+    """Presenta registros recientes que activan una o varias alertas."""
+    tabla = Table(
+        title="[bold red]EMERGENCIAS METEOROLÓGICAS ACTIVAS[/bold red]",
+        header_style="bold bright_cyan",
+    )
+    tabla.add_column("Fecha", style="white")
+    tabla.add_column("Zona", style="cyan")
+    tabla.add_column("Temperatura", justify="right")
+    tabla.add_column("Viento", justify="right")
+    tabla.add_column("Lluvia", justify="right")
+    tabla.add_column("Alertas", style="bold red")
+
+    for registro, alertas in emergencias:
+        tabla.add_row(
+            str(registro.get("fecha", "—")),
+            str(registro.get("zona", "—")),
+            f'{registro.get("temperatura", "—")} °C',
+            f'{registro.get("viento", "—")} km/h',
+            f'{registro.get("lluvia", "—")} mm',
+            "\n".join(alertas),
+        )
+
     console.print(Panel(tabla, border_style="red"))
 
 

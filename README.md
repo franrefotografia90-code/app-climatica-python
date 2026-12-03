@@ -82,7 +82,7 @@ En lugar de un árbol plano, aquí tienes el mapa navegable por capas con acceso
 | Capa | Módulo / Ruta | Responsabilidad principal |
 | :--- | :--- | :--- |
 | 🚀 **Entrada** | [`main.py`](main.py) · [`__main__.py`](src/app_climatica/__main__.py) | Lanzador compatible (`python main.py` y `python -m app_climatica`). |
-| 🖥️ **Interfaz & Flujo** | [`src/app_climatica/cli.py`](src/app_climatica/cli.py) | Coordina el menú (`1. Registrar`, `2. Consultar`, `3. Salir`) y los flujos de usuario. |
+| 🖥️ **Interfaz & Flujo** | [`src/app_climatica/cli.py`](src/app_climatica/cli.py) | Coordina el menú (`1. Registrar`, `2. Consultar por zona`, `3. Emergencias activas`, `4. Salir`) y los flujos de usuario. |
 | 🎨 **Presentación** | [`src/app_climatica/visual.py`](src/app_climatica/visual.py) | Paneles, tablas, prompts y mensajes de estado renderizados con **Rich**. |
 | 🛡️ **Validación** | [`src/app_climatica/validaciones.py`](src/app_climatica/validaciones.py) | Verifica fechas reales (`AAAA-MM-DD`), zona no vacía y rangos climáticos válidos. |
 | 💾 **Persistencia** | [`src/app_climatica/almacenamiento.py`](src/app_climatica/almacenamiento.py) | Carga/guarda [`data/registros.json`](data/registros.json), evita duplicados y protege ante JSON corruptos. |
@@ -181,7 +181,8 @@ python -m app_climatica
 
 - **Opción `1` · Registrar datos climáticos:** solicita los 6 campos, valida rangos y formato, impide duplicados por combinación de fecha + zona, guarda en [`data/registros.json`](data/registros.json) sin borrar el histórico y muestra la ficha junto con las alertas activadas.
 - **Opción `2` · Consultar registros por zona:** filtra el histórico por zona (sin distinguir mayúsculas ni espacios sobrantes) y presenta los resultados en tabla Rich.
-- **Opción `3` · Salir:** cierra la sesión de forma limpia.
+- **Opción `3` · Consultar emergencias activas:** muestra, para hoy y el día natural anterior, los registros que activan una o varias alertas existentes. La consulta es de solo lectura y no sustituye los avisos oficiales.
+- **Opción `4` · Salir:** cierra la sesión de forma limpia.
 
 > [!TIP]
 > Si [`data/registros.json`](data/registros.json) no existe, se crea automáticamente con el primer registro. Si está corrupto o mal estructurado, la app muestra el error, lo registra en `logs/app.log` y **nunca** sobrescribe tus datos con una lista vacía.

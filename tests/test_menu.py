@@ -10,19 +10,20 @@ def _respuestas_registro(fecha="2026-11-23", zona="Centro", temperatura="28.5"):
     return [fecha, zona, temperatura, "65", "15", "0"]
 
 
-def test_menu_muestra_las_tres_opciones(monkeypatch, capsys):
-    monkeypatch.setattr("builtins.input", lambda _: "3")
+def test_menu_muestra_las_cuatro_opciones(monkeypatch, capsys):
+    monkeypatch.setattr("builtins.input", lambda _: "4")
 
     main.main()
 
     salida = capsys.readouterr().out
     assert "1. Registrar datos climáticos" in salida
     assert "2. Consultar registros por zona" in salida
-    assert "3. Salir" in salida
+    assert "3. Consultar emergencias activas" in salida
+    assert "4. Salir" in salida
 
 
 def test_opcion_no_valida_no_cierra_la_aplicacion(monkeypatch, capsys):
-    respuestas = iter(["9", "3"])
+    respuestas = iter(["9", "4"])
     monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
 
     main.main()
@@ -37,7 +38,7 @@ def test_opciones_de_registro_y_consulta_muestran_su_flujo(
 ):
     monkeypatch.setattr(main, "RUTA_REGISTROS", tmp_path / "registros.json")
     respuestas = iter(
-        ["1", *_respuestas_registro(), "2", "Centro", "3"]
+        ["1", *_respuestas_registro(), "2", "Centro", "4"]
     )
     monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
 
@@ -68,7 +69,7 @@ def test_registro_muestra_alerta_de_riesgo_en_el_menu(
     respuestas = iter(
         [
             "1", "2026-11-30", "Centro", str(temperatura), "50",
-            str(viento), str(lluvia), "3",
+            str(viento), str(lluvia), "4",
         ]
     )
     monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
