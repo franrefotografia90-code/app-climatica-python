@@ -7,6 +7,7 @@ validaciones ni operaciones de almacenamiento.
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+import plotext as plt
 
 console = Console()
 
@@ -35,7 +36,8 @@ def mostrar_menu() -> None:
     tabla.add_row("[bold bright_cyan]1.[/bold bright_cyan] Registrar datos climáticos")
     tabla.add_row("[bold bright_cyan]2.[/bold bright_cyan] Consultar registros por zona")
     tabla.add_row("[bold bright_cyan]3.[/bold bright_cyan] Consultar emergencias activas")
-    tabla.add_row("[bold bright_cyan]4.[/bold bright_cyan] [bold red]Salir[/bold red]")
+    tabla.add_row("[bold bright_cyan]4.[/bold bright_cyan] Informe estadístico y gráficos por zona")
+    tabla.add_row("[bold bright_cyan]5.[/bold bright_cyan] [bold red]Salir[/bold red]")
     console.print(Panel(tabla, border_style="blue"))
 
 
@@ -153,6 +155,81 @@ def mostrar_emergencias(emergencias: list[tuple[dict, list[str]]]) -> None:
         )
 
     console.print(Panel(tabla, border_style="red"))
+
+
+def _formatear_numero(valor: float) -> str:
+    """Formatea valores con dos decimales y coma decimal."""
+    return f"{valor:.2f}".replace(".", ",")
+
+
+def mostrar_graficos(graficos: list[dict], zona: str) -> None:
+    """Dibuja gráficos de líneas reales en la terminal mediante Plotext."""
+    console.print(
+        Panel(
+            f"[bold bright_cyan]EVOLUCIÓN DE {zona.upper()}[/bold bright_cyan]\n"
+            "[white]Evolución cronológica de las observaciones de los últimos 30 días.[/white]",
+            border_style="bright_cyan",
+        )
+    )
+
+    for grafico in graficos:
+        figura = plt.figure
+        figura.clear()
+        figura.date("x").activate(form="%Y-%m-%d")
+        serie = figura.signal(
+            grafico["fechas"],
+            grafico["valores"],
+            marker="fhd",
+        ).lines()
+        figura.draw(serie)
+        figura.title(f'{grafico["titulo"]} · {zona}')
+        figura.label("Fecha", 0)
+        figura.label(grafico["unidad"], 1)
+        figura.show()
+
+        fechas = grafico["fechas"]
+        detalle = " | ".join(
+            f'{fecha}: {_formatear_numero(valor)} {grafico["unidad"]}'
+            for fecha, valor in zip(fechas, grafico["valores"])
+        )
+        console.print(
+            f"[dim]{len(fechas)} observación(es): {fechas[0]} → {fechas[-1]}[/dim]"
+        )
+        console.print(f"[dim]Valores: {detalle}[/dim]")
+
+
+def mostrar_resumen_estadistico(resumen: dict) -> None:
+    """Presenta el informe estadístico de una zona mediante Rich."""
+    tabla = Table(
+        title="[bold bright_cyan]INFORME ESTADÍSTICO · "
+        f'{resumen["zona"]}[/bold bright_cyan]',
+        header_style="bold bright_cyan",
+    )
+    tabla.add_column("Indicador", style="cyan")
+    tabla.add_column("Resultado", justify="right", style="bold white")
+
+    filas = (
+        ("Número de registros", str(resumen["numero_registros"])),
+        ("Temperatura media", f'{_formatear_numero(resumen["temperatura_media"])} °C'),
+        ("Temperatura máxima", f'{_formatear_numero(resumen["temperatura_maxima"])} °C'),
+        ("Temperatura mínima", f'{_formatear_numero(resumen["temperatura_minima"])} °C'),
+        ("Humedad media", f'{_formatear_numero(resumen["humedad_media"])} %'),
+        ("Viento medio", f'{_formatear_numero(resumen["viento_medio"])} km/h'),
+        ("Viento máximo", f'{_formatear_numero(resumen["viento_maximo"])} km/h'),
+        ("Lluvia acumulada", f'{_formatear_numero(resumen["lluvia_acumulada"])} mm'),
+        ("Lluvia media por registro", f'{_formatear_numero(resumen["lluvia_media"])} mm'),
+        ("Días con lluvia", str(resumen["dias_con_lluvia"])),
+        ("Total de alertas", str(resumen["total_alertas"])),
+        ("Registros con alertas", str(resumen["registros_con_alertas"])),
+    )
+    for indicador, resultado in filas:
+        tabla.add_row(indicador, resultado)
+
+    periodo = (
+        f'{resumen["fecha_inicio"].isoformat()} — '
+        f'{resumen["fecha_fin"].isoformat()}'
+    )
+    console.print(Panel(tabla, border_style="green", subtitle=f"Periodo: {periodo}"))
 
 
 def separador() -> None:

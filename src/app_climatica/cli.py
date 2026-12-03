@@ -12,6 +12,8 @@ from .almacenamiento import (
     guardar_registros,
 )
 from .alertas import calcular_alertas
+from .estadisticas import calcular_resumen_por_zona
+from .graficos import preparar_graficos
 from .consultas import filtrar_por_zona, filtrar_por_periodo_emergencias
 from .validaciones import validar_fecha, validar_zona, validar_registro
 from .logging_config import configurar_logging
@@ -254,6 +256,45 @@ def consultar_emergencias_activas(ruta=None, fecha_referencia=None):
     return emergencias
 
 
+
+def consultar_informe_estadistico(ruta=None, fecha_referencia=None):
+    """Genera gráficos e informe estadístico para una zona concreta."""
+    zona = visual.solicitar_texto(
+        "Introduce la zona que deseas analizar:"
+    )
+    valida, mensaje = validar_zona(zona)
+    if not valida:
+        visual.mensaje_error(mensaje)
+        return None
+
+    ruta_datos = ruta if ruta is not None else RUTA_REGISTROS
+    try:
+        registros = cargar_registros(ruta_datos)
+    except AlmacenamientoError as error:
+        logger.error("Error al cargar registros para el informe: %s", error)
+        visual.mensaje_error(
+            f"No se pudo generar el informe estadístico: {error}"
+        )
+        return None
+
+    resumen = calcular_resumen_por_zona(
+        registros,
+        zona,
+        fecha_referencia or date.today(),
+    )
+    if resumen is None:
+        visual.mensaje_info(
+            f"No hay registros para la zona '{zona.strip()}' "
+            "durante los últimos 30 días."
+        )
+        return None
+
+    graficos = preparar_graficos(resumen["registros"])
+    visual.mostrar_graficos(graficos, resumen["zona"])
+    visual.mostrar_resumen_estadistico(resumen)
+    return resumen
+
+
 def ejecutar_opcion(opcion):
     if opcion == "1":
         registrar_datos()
@@ -265,6 +306,9 @@ def ejecutar_opcion(opcion):
         consultar_emergencias_activas()
 
     elif opcion == "4":
+        consultar_informe_estadistico()
+
+    elif opcion == "5":
         visual.mensaje_info(
             "Saliendo de la aplicación. ¡Hasta pronto!"
         )
@@ -272,7 +316,7 @@ def ejecutar_opcion(opcion):
 
     else:
         visual.mensaje_error(
-            "Opción no válida. Selecciona 1, 2, 3 o 4."
+            "Opción no válida. Selecciona 1, 2, 3, 4 o 5."
         )
 
     return True
