@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="App Climática Python — Estación Climática Urbana">
+  <defs>
+    <!-- K4L1 Style Atlas: Cosmos Void + BioCode + Anuu Glow -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050508"/>
+      <stop offset="50%" stop-color="#060b16"/>
+      <stop offset="100%" stop-color="#020a07"/>
+    </linearGradient>
+
+    <radialGradient id="glow-cyan" cx="22%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-emerald" cx="82%" cy="76%" r="44%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-anuu" cx="76%" cy="18%" r="34%">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <linearGradient id="card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c162d" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#051b13" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <pattern id="hud-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#06b6d4" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1200" height="360" rx="18" fill="url(#bg-grad)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#hud-grid)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#glow-emerald)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#glow-anuu)"/>
+
+  <!-- Outer Atlas Frame -->
+  <rect x="1.5" y="1.5" width="1197" height="357" rx="17" fill="none" stroke="url(#accent-line)" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Subtle Horizon / Urban Skyline Silhouette (right-bottom) -->
+  <g opacity="0.22" fill="#0c162d" stroke="#06b6d4" stroke-opacity="0.35" stroke-width="1">
+    <rect x="770" y="255" width="38" height="105"/>
+    <rect x="815" y="218" width="46" height="142"/>
+    <rect x="868" y="242" width="34" height="118"/>
+    <rect x="909" y="192" width="54" height="168"/>
+    <rect x="970" y="232" width="42" height="128"/>
+    <rect x="1020" y="206" width="50" height="154"/>
+    <rect x="1078" y="246" width="40" height="114"/>
+    <rect x="1126" y="264" width="34" height="96"/>
+  </g>
+
+  <!-- Atmospheric Radar Rings (Right visual focal) -->
+  <g transform="translate(975, 165)">
+    <circle cx="0" cy="0" r="118" fill="none" stroke="#06b6d4" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="0" cy="0" r="86" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="2 4"/>
+    <line x1="-126" y1="0" x2="126" y2="0" stroke="#06b6d4" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="0" y1="-126" x2="0" y2="126" stroke="#06b6d4" stroke-opacity="0.18" stroke-width="1"/>
+    <!-- Radar Sweep -->
+    <path d="M 0 0 L 84 -84 A 118 118 0 0 1 118 0 Z" fill="#06b6d4" fill-opacity="0.10"/>
+    <!-- Stylized Weather Emblem -->
+    <circle cx="14" cy="-16" r="22" fill="#f59e0b" fill-opacity="0.85" filter="url(#soft-glow)"/>
+    <path d="M -38 18 C -48 18 -56 10 -56 0 C -56 -9 -49 -17 -40 -18 C -36 -31 -24 -40 -10 -40 C 7 -40 21 -27 22 -10 C 33 -9 42 0 42 11 C 42 23 32 32 20 32 L -36 32 C -43 32 -49 26 -49 18 Z"
+          fill="#0c162d" stroke="#38bdf8" stroke-width="2.5" filter="url(#soft-glow)"/>
+    <!-- Rain / Telemetry drops -->
+    <line x1="-20" y1="44" x2="-26" y2="58" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="0" y1="44" x2="-6" y2="62" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="20" y1="44" x2="14" y2="58" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top Pill Badge -->
+  <g transform="translate(56, 44)">
+    <rect width="310" height="30" rx="15" fill="#06b6d4" fill-opacity="0.14" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4.5" fill="#10b981"/>
+    <text x="32" y="19.5" fill="#67e8f9" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.2">PROYECTO I · AI 4 INCLUSION · PYTHON CLI</text>
+  </g>
+
+  <!-- Main Title & Subtitle -->
+  <text x="56" y="132" fill="#ecfeff" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.8">
+    App Climática Python
+  </text>
+  <rect x="56" y="148" width="164" height="4" rx="2" fill="url(#accent-line)"/>
+
+  <text x="56" y="186" fill="#cbd5e1" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="18.5" font-weight="400">
+    Estación climática urbana en consola con <tspan fill="#38bdf8" font-weight="600">Rich</tspan>, validación estricta,
+  </text>
+  <text x="56" y="212" fill="#cbd5e1" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="18.5" font-weight="400">
+    persistencia JSON segura, consultas por zona y alertas meteorológicas.
+  </text>
+
+  <!-- 4 Telemetry Metric Cards (Atlas BioCode Glassmorphism) -->
+  <g transform="translate(56, 246)" font-family="'Segoe UI', 'Inter', system-ui, sans-serif">
+    <!-- Card 1: Temperatura -->
+    <g transform="translate(0, 0)">
+      <rect width="172" height="72" rx="12" fill="url(#card-bg)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="27" fill="#fbbf24" font-size="12" font-weight="700" letter-spacing="0.8">TEMPERATURA</text>
+      <text x="16" y="54" fill="#fef3c7" font-size="20" font-weight="700">-20 a 50 °C</text>
+    </g>
+
+    <!-- Card 2: Humedad -->
+    <g transform="translate(188, 0)">
+      <rect width="166" height="72" rx="12" fill="url(#card-bg)" stroke="#06b6d4" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="27" fill="#67e8f9" font-size="12" font-weight="700" letter-spacing="0.8">HUMEDAD</text>
+      <text x="16" y="54" fill="#ecfeff" font-size="20" font-weight="700">0 a 100 %</text>
+    </g>
+
+    <!-- Card 3: Viento -->
+    <g transform="translate(370, 0)">
+      <rect width="176" height="72" rx="12" fill="url(#card-bg)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="27" fill="#7dd3fc" font-size="12" font-weight="700" letter-spacing="0.8">VIENTO</text>
+      <text x="16" y="54" fill="#f1f5f9" font-size="20" font-weight="700">0 a 150 km/h</text>
+    </g>
+
+    <!-- Card 4: Lluvia -->
+    <g transform="translate(562, 0)">
+      <rect width="160" height="72" rx="12" fill="url(#card-bg)" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="27" fill="#34d399" font-size="12" font-weight="700" letter-spacing="0.8">LLUVIA</text>
+      <text x="16" y="54" fill="#ecfeff" font-size="20" font-weight="700">&gt;= 0 mm</text>
+    </g>
+  </g>
+</svg>
