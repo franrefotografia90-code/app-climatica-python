@@ -83,7 +83,7 @@ En lugar de un árbol plano, aquí tienes el mapa navegable por capas con acceso
 | :--- | :--- | :--- |
 | 🚀 **Entrada** | [`main.py`](main.py) · [`__main__.py`](src/app_climatica/__main__.py) | Lanzador compatible (`python main.py` y `python -m app_climatica`). |
 | 🖥️ **Interfaz & Flujo** | [`src/app_climatica/cli.py`](src/app_climatica/cli.py) | Coordina el menú (`1. Registrar`, `2. Consultar por zona`, `3. Emergencias activas`, `4. Informe estadístico`, `5. Salir`) y los flujos de usuario. |
-| 🎨 **Presentación** | [`src/app_climatica/visual.py`](src/app_climatica/visual.py) | Paneles, tablas, prompts, gráficos compactos y mensajes con **Rich**. |
+| 🎨 **Presentación** | [`src/app_climatica/visual.py`](src/app_climatica/visual.py) | Paneles y tablas con **Rich**, gráficos de líneas en terminal con **Plotext**. |
 | 🛡️ **Validación** | [`src/app_climatica/validaciones.py`](src/app_climatica/validaciones.py) | Verifica fechas reales (`AAAA-MM-DD`), zona no vacía y rangos climáticos válidos. |
 | 💾 **Persistencia** | [`src/app_climatica/almacenamiento.py`](src/app_climatica/almacenamiento.py) | Carga/guarda [`data/registros.json`](data/registros.json), evita duplicados y protege ante JSON corruptos. |
 | 🔎 **Consultas** | [`src/app_climatica/consultas.py`](src/app_climatica/consultas.py) | Filtra registros por zona ignorando mayúsculas/minúsculas y espacios exteriores. |
@@ -184,7 +184,7 @@ python -m app_climatica
 - **Opción `1` · Registrar datos climáticos:** solicita los 6 campos, valida rangos y formato, impide duplicados por combinación de fecha + zona, guarda en [`data/registros.json`](data/registros.json) sin borrar el histórico y muestra la ficha junto con las alertas activadas.
 - **Opción `2` · Consultar registros por zona:** filtra el histórico por zona (sin distinguir mayúsculas ni espacios sobrantes) y presenta los resultados en tabla Rich.
 - **Opción `3` · Consultar emergencias activas:** muestra, para hoy y el día natural anterior, los registros que activan una o varias alertas existentes. La consulta es de solo lectura y no sustituye los avisos oficiales.
-- **Opción `4` · Informe estadístico y gráficos por zona:** solicita una zona y muestra cuatro gráficos de evolución (temperatura, humedad, viento y precipitaciones) junto con un informe estadístico de los últimos 30 días naturales. Los gráficos usan sparklines Unicode y Rich, sin dependencias nuevas. Solo utiliza observaciones existentes, no completa días sin datos y no modifica el JSON.
+- **Opción `4` · Informe estadístico y gráficos por zona:** solicita una zona y muestra cuatro gráficos de evolución (temperatura, humedad, viento y precipitaciones) junto con un informe estadístico de los últimos 30 días naturales. Los gráficos son líneas reales dibujadas con Plotext, con ejes, fechas, marcadores y valores. Plotext está declarada en las dependencias del proyecto. Solo utiliza observaciones existentes, no completa días sin datos y no modifica el JSON.
 - **Opción `5` · Salir:** cierra la sesión de forma limpia.
 
 > [!TIP]
