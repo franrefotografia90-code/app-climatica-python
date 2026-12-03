@@ -7,6 +7,7 @@ validaciones ni operaciones de almacenamiento.
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+import plotext as plt
 
 console = Console()
 
@@ -162,39 +163,39 @@ def _formatear_numero(valor: float) -> str:
 
 
 def mostrar_graficos(graficos: list[dict], zona: str) -> None:
-    """Muestra las cuatro series como gráficos compactos en terminal."""
+    """Dibuja gráficos de líneas reales en la terminal mediante Plotext."""
     console.print(
         Panel(
             f"[bold bright_cyan]EVOLUCIÓN DE {zona.upper()}[/bold bright_cyan]\n"
-            "[white]Cada carácter representa una observación real en orden cronológico.[/white]",
+            "[white]Evolución cronológica de las observaciones de los últimos 30 días.[/white]",
             border_style="bright_cyan",
         )
     )
+
     for grafico in graficos:
-        tabla = Table(show_header=False, box=None, padding=(0, 1))
-        tabla.add_column("Serie", style="cyan")
-        tabla.add_column("Evolución", style="bold bright_green", overflow="fold")
-        tabla.add_column("Rango", justify="right")
-        rango = (
-            f'{_formatear_numero(grafico["minimo"])} – '
-            f'{_formatear_numero(grafico["maximo"])} {grafico["unidad"]}'
-        )
-        tabla.add_row(
-            f'{grafico["titulo"]} ({grafico["unidad"]})',
-            grafico["sparkline"],
-            rango,
-        )
+        figura = plt.figure
+        figura.clear()
+        figura.date("x").activate(form="%Y-%m-%d")
+        serie = figura.signal(
+            grafico["fechas"],
+            grafico["valores"],
+            marker="fhd",
+        ).lines()
+        figura.draw(serie)
+        figura.title(f'{grafico["titulo"]} · {zona}')
+        figura.label("Fecha", 0)
+        figura.label(grafico["unidad"], 1)
+        figura.show()
+
         fechas = grafico["fechas"]
         detalle = " | ".join(
             f'{fecha}: {_formatear_numero(valor)} {grafico["unidad"]}'
             for fecha, valor in zip(fechas, grafico["valores"])
         )
-        pie = (
-            f'{len(fechas)} observación(es) · '
-            f'{fechas[0]} → {fechas[-1]}'
+        console.print(
+            f"[dim]{len(fechas)} observación(es): {fechas[0]} → {fechas[-1]}[/dim]"
         )
-        console.print(Panel(tabla, title=grafico["titulo"], subtitle=pie))
-        console.print(f"[dim]Fecha y valor de cada punto: {detalle}[/dim]")
+        console.print(f"[dim]Valores: {detalle}[/dim]")
 
 
 def mostrar_resumen_estadistico(resumen: dict) -> None:
