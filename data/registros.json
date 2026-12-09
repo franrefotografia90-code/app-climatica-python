@@ -1,82 +1,250 @@
 [
-  {
-    "fecha": "2026-11-28",
-    "zona": "Centro",
-    "temperatura": 18.5,
-    "humedad": 62,
-    "viento": 12,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-11-29",
-    "zona": "Centro",
-    "temperatura": 22,
-    "humedad": 58,
-    "viento": 15,
-    "lluvia": 1.2
-  },
-  {
-    "fecha": "2026-11-29",
-    "zona": "Retiro",
-    "temperatura": 24.6,
-    "humedad": 51,
-    "viento": 22,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Carabanchel",
-    "temperatura": 40.5,
-    "humedad": 35,
-    "viento": 25,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Usera",
-    "temperatura": 26,
-    "humedad": 61,
-    "viento": 80,
-    "lluvia": 2
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Vallecas",
-    "temperatura": 19,
-    "humedad": 88,
-    "viento": 32,
-    "lluvia": 20
-  },
-  {
-    "fecha": "2026-11-30",
-    "zona": "Moncloa",
-    "temperatura": 41.5,
-    "humedad": 42,
-    "viento": 85,
-    "lluvia": 25
-  },
-  {
-    "fecha": "2026-12-01",
-    "zona": "Chamartín",
-    "temperatura": 40,
-    "humedad": 50,
-    "viento": 79.9,
-    "lluvia": 19.9
-  },
-  {
-    "fecha": "2026-12-01",
-    "zona": "Centro",
-    "temperatura": 12,
-    "humedad": 73,
-    "viento": 8,
-    "lluvia": 0
-  },
-  {
-    "fecha": "2026-12-01",
-    "zona": "Retiro",
-    "temperatura": 32,
-    "humedad": 45,
-    "viento": 18,
-    "lluvia": 4
-  }
+    {
+        "fecha": "2026-11-28",
+        "zona": "Centro",
+        "temperatura": 18.5,
+        "humedad": 62,
+        "viento": 12,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-11-29",
+        "zona": "Centro",
+        "temperatura": 22,
+        "humedad": 58,
+        "viento": 15,
+        "lluvia": 1.2
+    },
+    {
+        "fecha": "2026-11-29",
+        "zona": "Retiro",
+        "temperatura": 24.6,
+        "humedad": 51,
+        "viento": 22,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Carabanchel",
+        "temperatura": 40.5,
+        "humedad": 35,
+        "viento": 25,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Usera",
+        "temperatura": 26,
+        "humedad": 61,
+        "viento": 80,
+        "lluvia": 2
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Vallecas",
+        "temperatura": 19,
+        "humedad": 88,
+        "viento": 32,
+        "lluvia": 20
+    },
+    {
+        "fecha": "2026-11-30",
+        "zona": "Moncloa",
+        "temperatura": 41.5,
+        "humedad": 42,
+        "viento": 85,
+        "lluvia": 25
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Chamartín",
+        "temperatura": 40,
+        "humedad": 50,
+        "viento": 79.9,
+        "lluvia": 19.9
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Centro",
+        "temperatura": 12,
+        "humedad": 73,
+        "viento": 8,
+        "lluvia": 0
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Retiro",
+        "temperatura": 32,
+        "humedad": 45,
+        "viento": 18,
+        "lluvia": 4
+    },
+    {
+        "fecha": "2026-02-10",
+        "zona": "Zamora",
+        "temperatura": 21.0,
+        "humedad": 34.0,
+        "viento": 70.0,
+        "lluvia": 32.0
+    },
+    {
+        "fecha": "2026-02-09",
+        "zona": "Madrid",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2020-12-12",
+        "zona": "Sevilla",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2020-12-13",
+        "zona": "Madrid",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2023-03-03",
+        "zona": "Madrid",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2026-02-02",
+        "zona": "Zamora",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2026-12-23",
+        "zona": "Huesca",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 90.0,
+        "lluvia": 20.0
+    },
+    {
+        "fecha": "2025-02-12",
+        "zona": "Madrid",
+        "temperatura": 45.0,
+        "humedad": 80.0,
+        "viento": 93.0,
+        "lluvia": 24.0
+    },
+    {
+        "fecha": "2025-12-23",
+        "zona": "Madrid",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 87.0,
+        "lluvia": 54.0
+    },
+    {
+        "fecha": "2023-12-12",
+        "zona": "Zamora",
+        "temperatura": 45.0,
+        "humedad": 87.0,
+        "viento": 95.0,
+        "lluvia": 100.0
+    },
+    {
+        "fecha": "2023-12-22",
+        "zona": "cvse",
+        "temperatura": 23.0,
+        "humedad": 100.0,
+        "viento": 120.0,
+        "lluvia": 120.0
+    },
+    {
+        "fecha": "2026-12-12",
+        "zona": "Madrid",
+        "temperatura": 45.0,
+        "humedad": 85.0,
+        "viento": 95.0,
+        "lluvia": 35.0
+    },
+    {
+        "fecha": "2026-12-03",
+        "zona": "Madrid",
+        "temperatura": 45.0,
+        "humedad": 88.0,
+        "viento": 52.0,
+        "lluvia": 35.0
+    },
+    {
+        "fecha": "2026-12-01",
+        "zona": "Madrid",
+        "temperatura": 22.0,
+        "humedad": 35.0,
+        "viento": 54.0,
+        "lluvia": 22.0
+    },
+    {
+        "fecha": "2026-12-02",
+        "zona": "Madrid",
+        "temperatura": 25.0,
+        "humedad": 45.0,
+        "viento": 45.0,
+        "lluvia": 33.0
+    },
+    {
+        "fecha": "2026-12-09",
+        "zona": "Madrid",
+        "temperatura": 15.0,
+        "humedad": 23.0,
+        "viento": 55.0,
+        "lluvia": 0.0
+    },
+    {
+        "fecha": "2026-12-08",
+        "zona": "Madrid",
+        "temperatura": 10.0,
+        "humedad": 21.0,
+        "viento": 40.0,
+        "lluvia": 0.0
+    },
+    {
+        "fecha": "2026-12-07",
+        "zona": "Madrid",
+        "temperatura": 9.0,
+        "humedad": 35.0,
+        "viento": 12.0,
+        "lluvia": 0.0
+    },
+    {
+        "fecha": "2026-12-06",
+        "zona": "Madrid",
+        "temperatura": 3.0,
+        "humedad": 12.0,
+        "viento": 22.0,
+        "lluvia": 35.0
+    },
+    {
+        "fecha": "2026-12-09",
+        "zona": "Zamora",
+        "temperatura": 8.0,
+        "humedad": 25.0,
+        "viento": 22.0,
+        "lluvia": 35.0
+    },
+    {
+        "fecha": "2026-12-09",
+        "zona": "Bilbao",
+        "temperatura": 22.0,
+        "humedad": 22.0,
+        "viento": 22.0,
+        "lluvia": 22.0
+    }
 ]
