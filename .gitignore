@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Logs locales generados al ejecutar App Climática
+/logs/

@@ -295,13 +295,7 @@ python -m app_climatica
 > [!TIP]
 > Si [`data/registros.json`](data/registros.json) no existe, se crea automáticamente con el primer registro. Si está corrupto o mal estructurado, la app muestra el error, lo registra en `logs/app.log` y **nunca** sobrescribe tus datos con una lista vacía.
 
-<div align="center">
-
-| Emergencias activas (Opción 3) | Informe y gráficos Plotext (Opción 4) |
-| :---: | :---: |
-| ![Emergencias activas](docs/assets/emergencias-activas.png) | ![Gráficos Plotext en terminal](docs/assets/graficos-plotext.png) |
-
-</div>
+La consulta de emergencias y el informe estadístico se representan directamente en la terminal mediante tablas Rich y gráficos Plotext.
 
 ---
 
@@ -313,8 +307,8 @@ Ejecuta toda la suite con:
 python -m pytest -v
 ```
 
-- Las pruebas en [`tests/`](tests/) cubren validaciones de fechas/zonas/mediciones, almacenamiento seguro, detección de duplicados, consultas por zona, cálculo de alertas y flujos de menú.
-- Las pruebas de integración usan rutas temporales y **no modifican** [`data/registros.json`](data/registros.json).
+- Las pruebas en [`tests/`](tests/) cubren validaciones de fechas/zonas/mediciones, almacenamiento seguro, logging, integridad del histórico versionado, detección de duplicados, consultas por zona, alertas, estadísticas y flujos de menú.
+- Las pruebas de integración usan rutas temporales; una prueba específica comprueba que [`data/registros.json`](data/registros.json) se puede cargar, validar y leer sin duplicados. Las pruebas no modifican el histórico.
 - Cada `push` y `pull_request` hacia `main` ejecuta automáticamente el flujo [`ci.yml`](.github/workflows/ci.yml) en Python `3.10` y `3.12`.
 
 ---
@@ -329,6 +323,7 @@ python -m pytest -v
 | `alertas.py` | Calor, viento y lluvia | ![estable](https://img.shields.io/badge/estable-10b981?style=flat-square) |
 | `estadisticas.py` · `graficos.py` | Informe 30 días y Plotext | ![nuevo](https://img.shields.io/badge/nuevo-a855f7?style=flat-square) |
 | `cli.py` · `visual.py` | Menú e interfaz Rich | ![estable](https://img.shields.io/badge/estable-10b981?style=flat-square) |
+| `logging_config.py` | Logs de consola y `logs/app.log`, sin handlers duplicados | ![estable](https://img.shields.io/badge/estable-10b981?style=flat-square) |
 
 ---
 
