@@ -903,5 +903,13 @@
         "viento": 88,
         "lluvia": 22.5
     }
+    {
+    "fecha": "2026-12-09",
+    "zona": "Moncloa-Aravaca",
+    "temperatura": 22.5,
+    "humedad": 58,
+    "viento": 18,
+    "lluvia": 0
+    }
 
 ]
