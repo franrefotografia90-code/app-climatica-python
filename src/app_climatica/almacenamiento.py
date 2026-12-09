@@ -6,9 +6,12 @@ silenciosas o pérdidas de información.
 """
 
 import json
+import logging
 import os
-import sys
 from typing import List, Dict, Tuple, Any
+
+
+logger = logging.getLogger(__name__)
 
 
 class AlmacenamientoError(Exception):
@@ -41,28 +44,28 @@ def cargar_registros(ruta: str = "data/registros.json") -> List[Dict[str, Any]]:
             datos = json.loads(contenido)
     except PermissionError as e:
         error_msg = f"Error de permisos al leer '{ruta}': {e}"
-        print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+        logger.error("%s", error_msg)
         raise AlmacenamientoError(error_msg) from e
     except json.JSONDecodeError as e:
         error_msg = f"El archivo '{ruta}' contiene JSON corrupto o inválido (línea {e.lineno}, columna {e.colno}): {e.msg}"
-        print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+        logger.error("%s", error_msg)
         raise AlmacenamientoError(error_msg) from e
     except Exception as e:
         error_msg = f"Error inesperado al leer '{ruta}': {e}"
-        print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+        logger.error("%s", error_msg)
         raise AlmacenamientoError(error_msg) from e
 
     # Validación de estructura: debe ser una lista
     if not isinstance(datos, list):
         error_msg = f"Estructura inválida en '{ruta}': se esperaba una lista de registros, pero se encontró {type(datos).__name__}."
-        print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+        logger.error("%s", error_msg)
         raise AlmacenamientoError(error_msg)
 
     # Validar que cada elemento sea un diccionario
     for idx, item in enumerate(datos):
         if not isinstance(item, dict):
             error_msg = f"Registro inválido en la posición {idx} de '{ruta}': se esperaba un diccionario, pero se encontró {type(item).__name__}."
-            print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+            logger.error("%s", error_msg)
             raise AlmacenamientoError(error_msg)
 
     return datos
@@ -110,7 +113,9 @@ def guardar_registros(registros: List[Dict[str, Any]], ruta: str = "data/registr
         Tuple[bool, str]: (True, "Mensaje de éxito") o (False, "Mensaje de error").
     """
     if not isinstance(registros, list):
-        return False, "La estructura a guardar debe ser una lista de registros."
+        error_msg = "La estructura a guardar debe ser una lista de registros."
+        logger.error("%s", error_msg)
+        return False, error_msg
 
     directorio = os.path.dirname(ruta)
     if directorio and not os.path.exists(directorio):
@@ -118,7 +123,7 @@ def guardar_registros(registros: List[Dict[str, Any]], ruta: str = "data/registr
             os.makedirs(directorio, exist_ok=True)
         except Exception as e:
             error_msg = f"No se pudo crear el directorio '{directorio}': {e}"
-            print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+            logger.error("%s", error_msg)
             return False, error_msg
 
     ruta_tmp = f"{ruta}.tmp"
@@ -128,6 +133,7 @@ def guardar_registros(registros: List[Dict[str, Any]], ruta: str = "data/registr
         
         # Reemplazo atómico en el sistema de archivos
         os.replace(ruta_tmp, ruta)
+        logger.info("Se guardaron %d registros en el archivo JSON.", len(registros))
         return True, "Registros guardados correctamente."
     except Exception as e:
         if os.path.exists(ruta_tmp):
@@ -136,5 +142,5 @@ def guardar_registros(registros: List[Dict[str, Any]], ruta: str = "data/registr
             except OSError:
                 pass
         error_msg = f"Error al guardar registros en '{ruta}': {e}"
-        print(f"[ERROR ALMACENAMIENTO] {error_msg}", file=sys.stderr)
+        logger.error("%s", error_msg)
         return False, error_msg

@@ -1,15 +1,12 @@
 """Pruebas unitarias para el módulo almacenamiento.py.
 
-Cubre:
-- Lectura de archivo JSON existente sin perder contenido.
-- Caso de archivo inexistente (devuelve lista vacía).
-- Caso de contenido inválido o corrupto (lanza AlmacenamientoError, registra error en stderr).
-- Estructura no válida (no es lista, elementos no son diccionarios).
-- Función existe_registro (normalización de espacios y mayúsculas/minúsculas).
-- Guardado seguro sin sobrescribir silenciosamente.
+Cubre lectura, errores de JSON y estructura, logging, duplicados y escritura
+atómica sin pérdida del archivo anterior.
 """
 
 import json
+import logging
+
 import pytest
 from app_climatica.almacenamiento import (
     cargar_registros,
@@ -56,45 +53,43 @@ def test_cargar_registros_existente_valido(tmp_path):
     assert resultado[1]["temperatura"] == 18.0
 
 
-def test_cargar_registros_json_corrupto(tmp_path, capsys):
-    """Si el JSON está roto/corrupto, debe lanzar AlmacenamientoError y registrar el error."""
+def test_cargar_registros_json_corrupto(tmp_path, caplog):
+    """El JSON corrupto lanza la excepción y queda registrado en el log."""
     archivo_corrupto = tmp_path / "corrupto.json"
     archivo_corrupto.write_text("{ este json no es valido [", encoding="utf-8")
 
-    with pytest.raises(AlmacenamientoError) as exc_info:
-        cargar_registros(str(archivo_corrupto))
+    with caplog.at_level(logging.ERROR, logger="app_climatica.almacenamiento"):
+        with pytest.raises(AlmacenamientoError) as exc_info:
+            cargar_registros(str(archivo_corrupto))
 
     assert "JSON corrupto o inválido" in str(exc_info.value)
-    
-    # Verificar que el error se muestra y registra en stderr
-    captured = capsys.readouterr()
-    assert "[ERROR ALMACENAMIENTO]" in captured.err
+    assert "JSON corrupto o inválido" in caplog.text
 
 
-def test_cargar_registros_estructura_invalida_no_lista(tmp_path, capsys):
+def test_cargar_registros_estructura_invalida_no_lista(tmp_path, caplog):
     """Si el JSON contiene un diccionario o primitivo en lugar de una lista, debe fallar."""
     archivo = tmp_path / "invalido.json"
     archivo.write_text(json.dumps({"clave": "valor"}), encoding="utf-8")
 
-    with pytest.raises(AlmacenamientoError) as exc_info:
-        cargar_registros(str(archivo))
+    with caplog.at_level(logging.ERROR, logger="app_climatica.almacenamiento"):
+        with pytest.raises(AlmacenamientoError) as exc_info:
+            cargar_registros(str(archivo))
 
     assert "se esperaba una lista" in str(exc_info.value)
-    captured = capsys.readouterr()
-    assert "[ERROR ALMACENAMIENTO]" in captured.err
+    assert "se esperaba una lista" in caplog.text
 
 
-def test_cargar_registros_elemento_no_diccionario(tmp_path, capsys):
+def test_cargar_registros_elemento_no_diccionario(tmp_path, caplog):
     """Si la lista contiene elementos que no son diccionarios, debe fallar."""
     archivo = tmp_path / "invalido_elementos.json"
     archivo.write_text(json.dumps(["esto no es un dict", 123]), encoding="utf-8")
 
-    with pytest.raises(AlmacenamientoError) as exc_info:
-        cargar_registros(str(archivo))
+    with caplog.at_level(logging.ERROR, logger="app_climatica.almacenamiento"):
+        with pytest.raises(AlmacenamientoError) as exc_info:
+            cargar_registros(str(archivo))
 
     assert "se esperaba un diccionario" in str(exc_info.value)
-    captured = capsys.readouterr()
-    assert "[ERROR ALMACENAMIENTO]" in captured.err
+    assert "se esperaba un diccionario" in caplog.text
 
 
 def test_existe_registro_coincidencia():
@@ -138,7 +133,7 @@ def test_cargar_registros_archivo_existente_vacio_se_considera_corrupto(
 
 
 def test_guardar_registros_fallo_al_reemplazar_conserva_original(
-    monkeypatch, tmp_path
+    monkeypatch, tmp_path, caplog
 ):
     """Si falla el reemplazo atómico, el JSON original permanece intacto."""
     import app_climatica.almacenamiento as almacenamiento
@@ -152,12 +147,14 @@ def test_guardar_registros_fallo_al_reemplazar_conserva_original(
 
     monkeypatch.setattr(almacenamiento.os, "replace", reemplazo_fallido)
 
-    exito, mensaje = guardar_registros(
-        [{"fecha": "2026-11-23", "zona": "Centro"}], str(archivo)
-    )
+    with caplog.at_level(logging.ERROR, logger="app_climatica.almacenamiento"):
+        exito, mensaje = guardar_registros(
+            [{"fecha": "2026-11-23", "zona": "Centro"}], str(archivo)
+        )
 
     assert exito is False
     assert "fallo simulado" in mensaje
+    assert "fallo simulado" in caplog.text
     assert json.loads(archivo.read_text(encoding="utf-8")) == original
     assert not (tmp_path / "registros.json.tmp").exists()
 

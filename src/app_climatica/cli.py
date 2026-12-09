@@ -120,6 +120,7 @@ def solicitar_registro() -> dict:
         if valida:
             return registro
 
+        logger.warning("Se rechazó un registro por error de validación.")
         visual.mensaje_error(mensaje)
         visual.mensaje_info(
             "El registro no es válido. "
@@ -138,7 +139,6 @@ def registrar_datos(ruta=None):
         registros = cargar_registros(ruta_datos)
 
     except AlmacenamientoError as error:
-        logger.error("Error al cargar los registros: %s", error)
 
         visual.mensaje_error(
             f"No se pudieron cargar los registros. "
@@ -151,6 +151,7 @@ def registrar_datos(ruta=None):
         registro["fecha"],
         registro["zona"]
     ):
+        logger.warning("Se rechazó un registro duplicado por fecha y zona.")
         visual.mensaje_error(
             "Registro duplicado: ya existe una observación "
             "para esa fecha y zona. No se ha guardado ningún duplicado."
@@ -165,7 +166,6 @@ def registrar_datos(ruta=None):
     )
 
     if not guardado:
-        logger.error("Error al guardar el registro: %s", mensaje)
 
         visual.mensaje_error(
             f"No se pudo guardar el registro: {mensaje}"
@@ -196,7 +196,6 @@ def consultar_por_zona():
         registros = cargar_registros(RUTA_REGISTROS)
 
     except AlmacenamientoError as error:
-        logger.error("Error al consultar los registros: %s", error)
 
         visual.mensaje_error(
             f"No se pudieron consultar los registros: {error}"
@@ -227,7 +226,6 @@ def consultar_emergencias_activas(ruta=None, fecha_referencia=None):
     try:
         registros = cargar_registros(ruta_datos)
     except AlmacenamientoError as error:
-        logger.error("Error al consultar emergencias activas: %s", error)
         visual.mensaje_error(f"No se pudieron consultar las emergencias: {error}")
         return None
 
@@ -271,7 +269,6 @@ def consultar_informe_estadistico(ruta=None, fecha_referencia=None):
     try:
         registros = cargar_registros(ruta_datos)
     except AlmacenamientoError as error:
-        logger.error("Error al cargar registros para el informe: %s", error)
         visual.mensaje_error(
             f"No se pudo generar el informe estadístico: {error}"
         )
