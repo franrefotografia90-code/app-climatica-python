@@ -97,13 +97,13 @@
 
 ## ◈ Demo en consola
 
-Simulación paso a paso de una sesión real ejecutando `python -m app_climatica`: alta de un registro válido con activación de alertas, consulta filtrada por zona y salida limpia.
+Demostración paso a paso de una sesión real ejecutando `python -m app_climatica`: inicio, registro validado, control de duplicados, consultas, emergencias activas, informe estadístico y salida.
 
 <div align="center">
 
 ![Demo interactiva en consola de App Climática Python](docs/assets/demo-consola.gif)
 
-<sub>Flujo mostrado: inicio CLI → opción 1 (registro + validación + alertas) → opción 2 (consulta por zona) → opción 3 (emergencias activas) → opción 4 (informe y gráficos Plotext) → opción 5 (salida).</sub>
+<sub>Flujo mostrado: inicio CLI → opción 1 (registro + validación + alertas) → duplicado bloqueado → opción 2 (consulta por zona) → opción 3 (emergencias activas) → opción 4 (informe y gráficos Plotext) → opción 5 (salida).</sub>
 
 </div>
 
@@ -308,7 +308,7 @@ python -m pytest -v
 ```
 
 - Las pruebas en [`tests/`](tests/) cubren validaciones de fechas/zonas/mediciones, almacenamiento seguro, logging, integridad del histórico versionado, detección de duplicados, consultas por zona, alertas, estadísticas y flujos de menú.
-- Las pruebas de integración usan rutas temporales; una prueba específica comprueba que [`data/registros.json`](data/registros.json) se puede cargar, validar y leer sin duplicados. Las pruebas no modifican el histórico.
+- Las pruebas de integración usan rutas temporales y **no modifican** [`data/registros.json`](data/registros.json). Una prueba específica comprueba que el histórico versionado se puede cargar, validar y leer sin duplicados.
 - Cada `push` y `pull_request` hacia `main` ejecuta automáticamente el flujo [`ci.yml`](.github/workflows/ci.yml) en Python `3.10` y `3.12`.
 
 ---
@@ -345,7 +345,7 @@ python -m pytest -v
 ## ◈ Trabajo en equipo y documentación
 
 - Trabajar mediante ramas y Pull Requests revisados hacia `main`.
-- Consultar los acuerdos técnicos en [`docs/contrato_interfaces.md`](docs/contrato_interfaces.md), [`docs/validaciones.md`](docs/validaciones.md) y [`docs/definition_of_done.md`](docs/definition_of_done.md).
+- Consultar los acuerdos técnicos en [`docs/contrato_interfaces.md`](docs/contrato_interfaces.md), [`docs/validaciones.md`](docs/validaciones.md), [`docs/definition_of_done.md`](docs/definition_of_done.md) y el informe de [`validación final`](docs/validacion_final.md).
 - Registrar el seguimiento en [`dailies.md`](dailies.md) y [`retrospectivas.md`](retrospectivas.md).
 - No subir entornos virtuales (`.venv`), logs locales ni credenciales.
 
@@ -386,5 +386,4 @@ Proyecto desarrollado de forma colaborativa dentro de **Proyecto I — AI 4 Incl
 
 > [!TIP]
 > Gracias a todo el equipo por el trabajo conjunto en arquitectura, validaciones, pruebas automatizadas, interfaz Rich y analítica Plotext.
-
 
